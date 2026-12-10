@@ -22,6 +22,7 @@ import type {
   StreamBroker,
   Talker,
   VoiceDeps,
+  VoiceOutSettings,
 } from "@agenteschat/engine";
 
 /**
@@ -75,6 +76,8 @@ export interface AppExtras {
   githubApp?: GitHubAppSettings;
   /** Speech engines and what voice messages need (ADR 0100); absent: no voice messages. */
   speech?: SpeechSettings;
+  /** Who speaks replies on voice gadgets (`voice-out-settings.ts`). */
+  voiceOut?: VoiceOutSettings;
   /** The helper on this computer its owner may set up (`speech-local.ts`); absent: not offered here. */
   speechLocal?: LocalSpeech | null;
   voice?: VoiceDeps;

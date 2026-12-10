@@ -130,6 +130,8 @@ export interface AgentInput {
   monthlyBudgetNanoUsd?: number | null;
   /** It may follow a light reply with a sticker or a GIF (ADR 0091), as often as the workspace allows. */
   mediaReplies?: boolean;
+  /** Its own voice on voice gadgets (a name of the speech provider in use); null: the server's voice. */
+  voice?: string | null;
   /** Its autonomy brakes (ADR 0131), stored as `autonomySettings` reads them. */
   autonomyBrakes?: Partial<AutonomySettings>;
   /** How much it asks before acting (ADR 0173): its own choice; null follows the workspace's. */
@@ -184,6 +186,9 @@ export async function validateAgentFields(db: Database, orgId: string, input: Pa
     throw new ValidationError(
       `model must be ${AUTO_MODEL}, one of: ${Object.keys(MODEL_CATALOG).join(", ")}, or one OpenRouter lists`,
     );
+  }
+  if (input.voice != null && !AGENT_VOICE.test(input.voice)) {
+    throw new ValidationError(`voice must be a voice's name or id (up to ${AGENT_VOICE_MAX} letters, digits, - _ .)`);
   }
   if (input.monthlyBudgetNanoUsd != null && input.monthlyBudgetNanoUsd < 0) {
     throw new ValidationError("budget can't be negative");
@@ -605,10 +610,14 @@ function refuseRightHandFields(agent: Pick<Agent, "builtin">, patch: Partial<Age
 }
 
 /** What an agent's owner may change besides who manages it: its API model, among the keys the workspace connected. */
+/** An agent's voice: a provider's voice name or id ("Achird", "pt-BR-AntonioNeural", an ElevenLabs id). */
+export const AGENT_VOICE_MAX = 64;
+const AGENT_VOICE = /^[\w.-]{1,64}$/;
+
 const OWNER_MODEL_FIELDS: ReadonlySet<string> = new Set(["model", "credentialId"]);
 
 /** What whoever edits an agent changes (`editsAgent`, ADR 0085 addendum of 2026-11-17): how it works, not its reach. */
-const EDITOR_FIELDS: ReadonlySet<string> = new Set(["instructions", "role"]);
+const EDITOR_FIELDS: ReadonlySet<string> = new Set(["instructions", "role", "voice"]);
 
 /**
  * Who may make this change of an agent's fields: who manages it anything (`managesAgent`); who edits it its
@@ -1047,6 +1056,8 @@ export const agentView = (a: Agent) => ({
   appearance: (a.appearance ?? null) as AgentAppearance | null,
   /** It may follow a light reply with a sticker or a GIF (ADR 0091). */
   mediaReplies: a.mediaReplies,
+  /** Its own voice on voice gadgets; null: the server's. */
+  voice: a.voice ?? null,
   /** A built-in agent the product ships (ADR 0137): `right_hand`, the team's right hand. Null for the others. */
   builtin: a.builtin ?? null,
   /** "Responde a" (ADR 0148 addendum): the agent it reports to; null = its owner, else its setor's lead. */

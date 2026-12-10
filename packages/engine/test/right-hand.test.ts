@@ -140,6 +140,9 @@ test("it can't be archived, deleted or given another role; its name, instruction
   await expect(updateAgent(f.db, f.owner.id, f.org.id, lodi.id, { ownerUserId: null })).rejects.toMatchObject(
     permanent,
   );
+  // Its voice on Charms, as any agent's: whoever edits it picks one, and null goes back to the server's.
+  expect(await updateAgent(f.db, admin.id, f.org.id, lodi.id, { voice: "Kore" })).toMatchObject({ voice: "Kore" });
+  expect(await updateAgent(f.db, admin.id, f.org.id, lodi.id, { voice: null })).toMatchObject({ voice: null });
   const renamed = await updateAgent(f.db, f.owner.id, f.org.id, lodi.id, {
     name: "Nina",
     monthlyBudgetNanoUsd: 5_000_000_000,

@@ -2899,6 +2899,13 @@
       "when": 1796873998299,
       "tag": "0418_widget_grid_sizes",
       "breakpoints": true
+    },
+    {
+      "idx": 419,
+      "version": "7",
+      "when": 1796883998299,
+      "tag": "0419_gadgets",
+      "breakpoints": true
     }
   ]
 }

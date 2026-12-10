@@ -63,6 +63,8 @@ export const strings: Partial<PushStrings> = {
   joinRequestBody: "タップして承認または却下",
   deviceJoinRequestTitle: (computer, org) => `${computer} が ${org} への参加を求めています`,
   deviceJoinRequestBody: "タップして参加を許可または却下",
+  charmPairTitle: "Charm が接続を求めています",
+  charmPairBody: (code) => `${code} が表示されていることを確認して、アプリで承認してください。`,
   waitingTitle: "あなたの対応待ちがあります",
   openBody: "タップして開く",
   cutBody: "完了前に停止しました。続けるにはもう一度依頼してください。",

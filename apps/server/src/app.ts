@@ -96,7 +96,7 @@ import { toolLabelRoutes } from "./routes/app/tool-labels";
 import { trackerRoutes } from "./routes/app/tracker";
 import { vaultRoutes } from "./routes/app/vault";
 import { viewRoutes } from "./routes/app/views";
-import { speechKeyRoutes, voiceRoutes } from "./routes/app/voice";
+import { speechKeyRoutes, voiceOutRoutes, voiceRoutes } from "./routes/app/voice";
 import { waitingRoutes } from "./routes/app/waiting";
 import { watchRoutes } from "./routes/app/watch";
 import { wikiRoutes } from "./routes/app/wiki";
@@ -108,6 +108,7 @@ import {
 } from "./routes/desktop";
 import { deviceAppRoutes, registerConnectLinkInfo, registerConnectScripts } from "./routes/devices";
 import { registerFonts } from "./routes/fonts";
+import { gadgetAppRoutes, registerGadgetFirmwareRoutes, registerGadgetPublicRoutes } from "./routes/gadgets";
 import { registerGitProxy } from "./routes/git";
 import { githubAppRoutes, registerGitHubAppWebhook } from "./routes/github-app";
 import { registerHealth } from "./routes/health";
@@ -295,6 +296,8 @@ export function createApp(options: AppOptions) {
     api.route("/app", agentImportRoutes(deps));
     api.route("/app", sandboxRoutes(deps));
     api.route("/app", machineAppRoutes(deps));
+    // Voice gadgets paired to a person, talking to their right hand.
+    api.route("/app", gadgetAppRoutes(deps));
     api.route("/app", deviceWaitRoutes(deps));
     api.route("/app", deviceAppRoutes(deps));
     api.route("/app", machineAccountRoutes(deps));
@@ -311,6 +314,7 @@ export function createApp(options: AppOptions) {
     api.route("/app", feedbackRoutes(deps));
     api.route("/app", gifKeyRoutes(deps));
     api.route("/app", speechKeyRoutes(deps));
+    api.route("/app", voiceOutRoutes(deps));
     api.route("/app", voiceRoutes(deps));
     api.route("/app", surfaceRoutes(deps));
     api.route("/app", viewRoutes(deps));
@@ -326,6 +330,8 @@ export function createApp(options: AppOptions) {
     registerMachinePublicRoutes(api, deps);
     // A plugin's program asks for its short-lived token here, with its install's credential (ADR 0280).
     registerPluginTokens(api, deps);
+    registerGadgetPublicRoutes(api, deps);
+    registerGadgetFirmwareRoutes(api, deps);
     registerConnectLinkInfo(api, deps);
     registerDesktopRoutes(
       api,

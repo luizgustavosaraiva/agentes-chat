@@ -63,6 +63,8 @@ export const strings: Partial<PushStrings> = {
   joinRequestBody: "Onaylamak ya da reddetmek için dokunun.",
   deviceJoinRequestTitle: (computer, org) => `${computer}, ${org} çalışma alanına katılmak istiyor`,
   deviceJoinRequestBody: "Katılmasına izin vermek ya da reddetmek için dokunun.",
+  charmPairTitle: "Bir Charm bağlanmak istiyor",
+  charmPairBody: (code) => `${code} gösterdiğini kontrol edin ve uygulamada kabul edin.`,
   waitingTitle: "Sizi bekleyen bir şey var",
   openBody: "Açmak için dokunun.",
   cutBody: "Bitirmeden durdu. Devam etmek için yeniden sorun.",

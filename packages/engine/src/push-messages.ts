@@ -191,6 +191,9 @@ function renderOne(locale: PushLocale, input: PushTextInput): { title: string; b
       if (by) return out(s.joinSuggestionTitle(by, who, input.label?.trim() || ""), s.joinRequestBody);
       return out(s.joinRequestTitle(who, input.label?.trim() || ""), s.joinRequestBody);
     }
+    case "gadget_pair_request":
+      // The code the Charm shows (`title`): accepting happens in the app, after comparing it, never from the push.
+      return out(s.charmPairTitle, s.charmPairBody(input.title?.trim() ?? ""));
     case "device.join_request":
       // The computer's name as it said it; letting it in happens in the app, never from the notification.
       return out(

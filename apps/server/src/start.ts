@@ -84,9 +84,11 @@ import {
   isBlockedAddress,
   laneLimits,
   memoryBudget,
+  memoryJudging,
   meterComposio,
   moveIssueComments,
   noticeLendingComputers,
+  notifyGadgetUpdates,
   poolNeededFor,
   publicHostAddress,
   publicHttpsFetch,
@@ -125,6 +127,7 @@ import { clientVitals } from "./client-vitals";
 import { buildEngine } from "./engine";
 import { watchEventLoopLag } from "./event-loop-lag";
 import { startFreezeWatch } from "./freeze-watch";
+import { firmwareSourceOf, isNewerFirmware } from "./gadget-firmware";
 import { trustPeer } from "./http/client-ip";
 import { checkHumanCheckAtBoot, createHumanCheck } from "./http/human-check";
 import { loopbackCookies, withLoopbackCookies } from "./http/loopback-cookies";
@@ -135,6 +138,7 @@ import { OPERATOR_API_PREFIX, serveOperatorApi } from "./operator/app";
 import { watchPool } from "./pool-watch";
 import { watchProcessHealth } from "./process-health";
 import { apnsKeyGaps, directPushSenders, phonePushMode, relayServeSender } from "./push-senders";
+import { createGadgetSockets } from "./realtime/gadgets";
 import { createLiveSockets } from "./realtime/live";
 import { createMachineSockets } from "./realtime/machines";
 import { createStreamSockets } from "./realtime/streams";
@@ -743,6 +747,7 @@ async function boot(
       gifKey: gifKey ?? undefined,
       githubApp: engine.githubApp,
       speech: engine.speech,
+      voiceOut: engine.voiceOut,
       speechLocal: engine.speechLocal,
       voice: engine.voice,
       gitProxy: engine.gitProxy,
@@ -785,6 +790,29 @@ async function boot(
     log,
     ...adapters,
     machines: createMachineSockets(engine.machineHub),
+    gadgets: createGadgetSockets({
+      db: database.db,
+      pubsub: adapters.pubsub,
+      voice: () => engine.voice,
+      voiceOut: () => engine.voiceOut.current(),
+      agentVoices: () => engine.voiceOut.agentVoices(),
+      log,
+      screenDir: config.GADGET_SCREEN_DIR,
+      firmware: firmwareSourceOf(config, log),
+      notifyFirmware: async () => {
+        const source = firmwareSourceOf(config, log);
+        await notifyGadgetUpdates({ db: database.db, pubsub: adapters.pubsub }, async (board, running) => {
+          const offer = await source.offer(board, running);
+          return offer && isNewerFirmware(offer.version, running) ? offer : null;
+        });
+      },
+      decisions: () => ({
+        memory: memoryJudging(engine.context),
+        gateway: engine.context.gateway,
+        wake: workers.wakeAll,
+      }),
+      aiStatus: () => ({ db: database.db, gateway: engine.context.gateway, machines: engine.machineHub }),
+    }),
     browserLive: engine.browserLive,
     overloaded,
     streams: createStreamSockets({ db: database.db, auth, config, broker: engine.streams }),

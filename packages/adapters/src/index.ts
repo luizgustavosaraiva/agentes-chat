@@ -58,6 +58,7 @@ export { createBitwardenSource } from "./vault/bitwarden";
 export { createOnePasswordSource } from "./vault/onepassword";
 export * from "./vault/site";
 export * from "./vault/source";
+export * from "./voice-out";
 export * from "./web-push";
 
 /**
@@ -108,3 +109,4 @@ export interface Adapters {
    */
   productAnalytics?: ProductAnalyticsSender | null;
 }
+export * from "./opus";

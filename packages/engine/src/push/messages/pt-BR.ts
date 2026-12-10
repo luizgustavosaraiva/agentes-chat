@@ -62,6 +62,8 @@ export const ptBR: PushStrings = {
   joinRequestBody: "Toque para aprovar ou recusar.",
   deviceJoinRequestTitle: (computer, org) => `${computer} quer entrar na ${org}`,
   deviceJoinRequestBody: "Toque para deixar entrar ou recusar.",
+  charmPairTitle: "Um Charm quer se conectar",
+  charmPairBody: (code) => `Confira se ele mostra ${code} e aceite no app.`,
   waitingTitle: "Tem algo esperando você",
   openBody: "Toque para abrir.",
   cutBody: "Parou antes de terminar. Peça de novo para continuar.",

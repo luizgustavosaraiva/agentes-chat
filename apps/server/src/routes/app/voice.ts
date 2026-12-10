@@ -1,5 +1,6 @@
-import { SPEECH_PROVIDERS } from "@agenteschat/adapters";
+import { SPEECH_PROVIDERS, VOICE_OUT_PROVIDERS, wavOfPcm16 } from "@agenteschat/adapters";
 import {
+  AGENT_VOICE_MAX,
   acceptVoiceClip,
   isAgentesCloud,
   type LocalSpeech,
@@ -10,7 +11,9 @@ import {
   type SpeechSettings,
   ValidationError,
   VOICE_MAX_BYTES,
+  VOICE_SAMPLE_RATE,
   type VoiceDeps,
+  type VoiceOutSettings,
   voiceAllowed,
   voiceClipAudio,
   voiceNeedsPlan,
@@ -30,6 +33,8 @@ const MULTIPART_SLACK_BYTES = 64 * 1024;
 const SENDS_PER_PERSON = { limit: 30, windowMs: 60_000 };
 /** Limits checking keys through this server, so it can't test keys in bulk. */
 const KEY_WRITES = { limit: 10, windowMs: 60_000 };
+/** Hearing voices one after another and listing a provider's: more than saving, still bounded (each costs a call). */
+const VOICE_TRIES = { limit: 40, windowMs: 60_000 };
 
 const ChannelParams = OrgParams.extend({ channelId: z.uuid() });
 const ClipParams = OrgParams.extend({ clipId: z.uuid() });
@@ -419,6 +424,270 @@ export function speechKeyRoutes(deps: AppDeps) {
       responses: { 200: json(LocalView), 401: errors[401], 404: errors[404] },
     }),
     async (c) => c.json(await (await localOnly(c.get("user").id)).remove(), 200),
+  );
+
+  return app;
+}
+
+const VoiceOutView = z
+  .object({
+    provider: z.enum(VOICE_OUT_PROVIDERS).nullable(),
+    url: z.string().nullable(),
+    model: z.string().nullable(),
+    voice: z.string().nullable(),
+    hint: z
+      .string()
+      .nullable()
+      .openapi({ description: "The key's last 4 characters. The key never leaves the server." }),
+    state: z.enum(["off", "ok", "invalid"]),
+    env: z
+      .object({ provider: z.enum(VOICE_OUT_PROVIDERS), voice: z.string().nullable() })
+      .nullable()
+      .openapi({ description: "What the environment sets (`TTS_*`), used while nothing is saved." }),
+  })
+  .openapi("VoiceOut");
+
+const VoiceOutChoice = z.object({
+  provider: z.enum(VOICE_OUT_PROVIDERS),
+  url: z
+    .url()
+    .max(512)
+    .optional()
+    .openapi({ description: "`openai`: the server's address. Others: another API address." }),
+  apiKey: z.string().trim().min(8).max(512).optional().openapi({
+    description:
+      "The provider's key, tried with a short sentence before it is stored. Never returned. Left out: the saved one.",
+  }),
+  model: z.string().trim().max(100).optional(),
+  voice: z.string().trim().max(100).optional(),
+});
+
+const VoiceSample = z.object({
+  choice: VoiceOutChoice.nullable().openapi({ description: "The voice being chosen; null: the one in use." }),
+  text: z.string().trim().min(1).max(200),
+});
+
+const VoiceOutOptionSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  style: z.string().optional(),
+  previewUrl: z.string().optional(),
+});
+const VoiceOutOptionsSchema = z
+  .object({
+    models: z.array(VoiceOutOptionSchema),
+    voices: z.array(VoiceOutOptionSchema),
+    listedModels: z.boolean(),
+    listedVoices: z.boolean(),
+  })
+  .openapi("VoiceOutOptions");
+const VoiceOutAsk = VoiceOutChoice.pick({ provider: true, url: true, apiKey: true });
+const AgentVoicesSchema = z
+  .object({
+    provider: z.enum(VOICE_OUT_PROVIDERS),
+    voice: z.string().nullable().openapi({ description: "The voice of an agent without its own." }),
+    voices: z.array(VoiceOutOptionSchema),
+  })
+  .openapi("AgentVoices");
+const AgentVoiceSample = z.object({
+  voice: z.string().trim().min(1).max(AGENT_VOICE_MAX),
+  text: z.string().trim().min(1).max(200),
+});
+
+/** Who speaks replies on Charms: only the installation's pinned owner, and never on agentes.chat's servers. */
+export function voiceOutRoutes(deps: AppDeps) {
+  const { db, config } = deps;
+  const app = createAppRouter(deps);
+  app.use("/voice-out", requireSession(deps.auth));
+  app.use("/voice-out/*", requireSession(deps.auth));
+
+  const ownerOnly = async (userId: string): Promise<VoiceOutSettings> => {
+    const voiceOut = deps.extras?.voiceOut;
+    if (!voiceOut || isAgentesCloud(config.PUBLIC_URL) || (await pinnedOwner(db)) !== userId) throw new NotFoundError();
+    return voiceOut;
+  };
+  const allowed = async (userId: string) =>
+    (await deps.adapters.rateLimiter.consume(`voice-out:${userId}`, KEY_WRITES)).allowed;
+  const mayTry = async (userId: string) =>
+    (await deps.adapters.rateLimiter.consume(`voice-out-try:${userId}`, VOICE_TRIES)).allowed;
+  const refused = (c: Parameters<typeof apiError>[0], error: unknown) => {
+    if (error instanceof ValidationError && (error.code === "voice_out_invalid" || error.code.startsWith("voice_out.")))
+      return apiError(c, 422, error.code, error.message);
+    throw error;
+  };
+
+  app.openapi(
+    createRoute({
+      method: "get",
+      path: "/voice-out",
+      tags: ["System"],
+      summary: "Who speaks replies on Charms",
+      description: notFound,
+      security,
+      responses: { 200: json(VoiceOutView), 401: errors[401], 404: errors[404] },
+    }),
+    async (c) => c.json(await (await ownerOnly(c.get("user").id)).view(), 200),
+  );
+
+  app.openapi(
+    createRoute({
+      method: "put",
+      path: "/voice-out",
+      tags: ["System"],
+      summary: "Pick the voice of Charms: a provider, its key and the voice",
+      description: `${notFound} A provider that doesn't speak leaves nothing stored (422 \`voice_out_invalid\`).`,
+      security,
+      request: { body: body(VoiceOutChoice) },
+      responses: {
+        200: json(VoiceOutView),
+        ...errors,
+        422: errorResponse(
+          "The provider didn't speak (`voice_out_invalid`, or the provider's reason: `voice_out.key_invalid`, `.key_permissions`, `.no_credit`, `.voice_paid`, `.voice_missing`, `.busy`, `.blocked`)",
+        ),
+        429: errorResponse("Too many tries (`rate_limited`)"),
+      },
+    }),
+    async (c) => {
+      const user = c.get("user");
+      const voiceOut = await ownerOnly(user.id);
+      if (!(await allowed(user.id))) return apiError(c, 429, "rate_limited", "Too many tries. Wait a minute.");
+      try {
+        return c.json(await voiceOut.save(c.req.valid("json"), user.id), 200);
+      } catch (error) {
+        return refused(c, error);
+      }
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: "delete",
+      path: "/voice-out",
+      tags: ["System"],
+      summary: "Forget the chosen voice (the environment's comes back, if it sets one)",
+      description: notFound,
+      security,
+      responses: { 200: json(VoiceOutView), 401: errors[401], 404: errors[404] },
+    }),
+    async (c) => c.json(await (await ownerOnly(c.get("user").id)).remove(), 200),
+  );
+
+  app.openapi(
+    createRoute({
+      method: "post",
+      path: "/voice-out/sample",
+      tags: ["System"],
+      summary: "Hear a sentence in a voice before choosing it (a WAV file)",
+      description: notFound,
+      security,
+      request: { body: body(VoiceSample) },
+      responses: {
+        200: { description: "16 kHz mono WAV", content: { "audio/wav": { schema: z.string() } } },
+        ...errors,
+        422: errorResponse(
+          "The provider didn't speak (`voice_out_invalid`, or the provider's reason: `voice_out.key_invalid`, `.key_permissions`, `.no_credit`, `.voice_paid`, `.voice_missing`, `.busy`, `.blocked`)",
+        ),
+        429: errorResponse("Too many tries (`rate_limited`)"),
+      },
+    }),
+    async (c) => {
+      const user = c.get("user");
+      const voiceOut = await ownerOnly(user.id);
+      if (!(await mayTry(user.id))) return apiError(c, 429, "rate_limited", "Too many tries. Wait a minute.");
+      const { choice, text } = c.req.valid("json");
+      try {
+        const wav = wavOfPcm16(await voiceOut.sample(choice, text), VOICE_SAMPLE_RATE);
+        return c.body(wav.buffer as ArrayBuffer, 200, { "Content-Type": "audio/wav", "Cache-Control": "no-store" });
+      } catch (error) {
+        return refused(c, error);
+      }
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: "post",
+      path: "/voice-out/options",
+      tags: ["System"],
+      summary: "The models and voices a provider offers with this key (the saved one when none is sent)",
+      description: `${notFound} A refused key or an address that doesn't answer is 422 \`voice_out_invalid\`.`,
+      security,
+      request: { body: body(VoiceOutAsk) },
+      responses: {
+        200: json(VoiceOutOptionsSchema),
+        ...errors,
+        422: errorResponse(
+          "The provider didn't answer (`voice_out_invalid`, or the provider's reason: `voice_out.key_invalid`, `.key_permissions`, `.no_credit`, `.voice_paid`, `.voice_missing`, `.busy`, `.blocked`)",
+        ),
+        429: errorResponse("Too many tries (`rate_limited`)"),
+      },
+    }),
+    async (c) => {
+      const user = c.get("user");
+      const voiceOut = await ownerOnly(user.id);
+      if (!(await mayTry(user.id))) return apiError(c, 429, "rate_limited", "Too many tries. Wait a minute.");
+      try {
+        return c.json(await voiceOut.options(c.req.valid("json")), 200);
+      } catch (error) {
+        return refused(c, error);
+      }
+    },
+  );
+
+  // Each agent's own voice (who edits the agent picks it on its page and in the conversation's panel): any signed-in
+  // person lists the current provider's voices and hears one, never its key. Nothing here on agentes.chat's servers.
+  const voiceOutHere = () => {
+    const voiceOut = deps.extras?.voiceOut;
+    if (!voiceOut || isAgentesCloud(config.PUBLIC_URL)) throw new NotFoundError();
+    return voiceOut;
+  };
+
+  app.openapi(
+    createRoute({
+      method: "get",
+      path: "/voice-out/agent-voices",
+      tags: ["System"],
+      summary: "The voices an agent can speak in on Charms (the provider in use)",
+      description: "`voices` is empty when the provider lists none; 404 where Charms have no voice set up.",
+      security,
+      responses: { 200: json(AgentVoicesSchema), 401: errors[401], 404: errors[404] },
+    }),
+    async (c) => {
+      const voices = await voiceOutHere().agentVoices();
+      if (!voices) throw new NotFoundError();
+      return c.json(voices, 200);
+    },
+  );
+
+  app.openapi(
+    createRoute({
+      method: "post",
+      path: "/voice-out/agent-sample",
+      tags: ["System"],
+      summary: "Hear a sentence in one of the provider's voices (a WAV file), to pick an agent's voice",
+      security,
+      request: { body: body(AgentVoiceSample) },
+      responses: {
+        200: { description: "16 kHz mono WAV", content: { "audio/wav": { schema: z.string() } } },
+        ...errors,
+        422: errorResponse(
+          "The provider didn't speak (`voice_out_invalid`, or the provider's reason: `voice_out.key_invalid`, `.key_permissions`, `.no_credit`, `.voice_paid`, `.voice_missing`, `.busy`, `.blocked`)",
+        ),
+        429: errorResponse("Too many tries (`rate_limited`)"),
+      },
+    }),
+    async (c) => {
+      const user = c.get("user");
+      const voiceOut = voiceOutHere();
+      if (!(await mayTry(user.id))) return apiError(c, 429, "rate_limited", "Too many tries. Wait a minute.");
+      const { voice, text } = c.req.valid("json");
+      try {
+        const wav = wavOfPcm16(await voiceOut.sampleVoice(voice, text), VOICE_SAMPLE_RATE);
+        return c.body(wav.buffer as ArrayBuffer, 200, { "Content-Type": "audio/wav", "Cache-Control": "no-store" });
+      } catch (error) {
+        return refused(c, error);
+      }
+    },
   );
 
   return app;

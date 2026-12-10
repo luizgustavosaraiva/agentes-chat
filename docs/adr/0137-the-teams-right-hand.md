@@ -741,3 +741,10 @@ tool, answered from memory.
 "Every agent asks for its own settings, always with a click" (2026-11-12) and the team map's drag as a reviewed card
 (2026-11-04) no longer hold: what a person who may make it asks for is made at once with Undo, an agent's own settings
 included (ADR 0092, amendment of 2026-12-07). Deleting an agent always takes a click.
+
+## Addendum (2026-12-09): its voice on Charms
+
+`voice` joins `RIGHT_HAND_EDITABLE`: the right hand speaks on Charms in a voice of its own, as any agent can, picked by
+whoever edits it in its settings ("Voz no Charm", for the whole workspace, since one right hand answers everyone). Null
+is the server's voice. Code: `right-hand.ts`; web `RightHandSettings.tsx` (`RightHandVoiceCard`), `AgentVoice.tsx`
+(`AgentVoiceDialog`, `useAgentVoiceLabel`, shared with the agent overview's row in `pages/agent/Work.tsx`).

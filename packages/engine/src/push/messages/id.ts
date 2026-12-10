@@ -63,6 +63,8 @@ export const strings: Partial<PushStrings> = {
   joinRequestBody: "Ketuk untuk menyetujui atau menolak.",
   deviceJoinRequestTitle: (computer, org) => `${computer} ingin bergabung ke ${org}`,
   deviceJoinRequestBody: "Ketuk untuk mengizinkan bergabung atau menolak.",
+  charmPairTitle: "Sebuah Charm ingin terhubung",
+  charmPairBody: (code) => `Pastikan ia menampilkan ${code} lalu terima di aplikasi.`,
   waitingTitle: "Ada yang menunggumu",
   openBody: "Ketuk untuk membuka.",
   cutBody: "Berhenti sebelum selesai. Minta lagi untuk melanjutkan.",

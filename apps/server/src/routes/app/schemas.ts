@@ -702,6 +702,7 @@ export const Agent = z
       description:
         "It may send a sticker or a GIF (ADR 0091): when someone asks for one, and after a light reply as often as the workspace's `agentMedia` allows.",
     }),
+    voice: z.string().nullable().openapi({ description: "Its own voice on Charms; null: the server's voice." }),
     approvalsLevel: ApprovalsLevel,
     approvalsLevelOwn: z.boolean().optional().openapi({
       description:

@@ -63,6 +63,8 @@ export const strings: Partial<PushStrings> = {
   joinRequestBody: "Tik om goed te keuren of te weigeren.",
   deviceJoinRequestTitle: (computer, org) => `${computer} wil lid worden van ${org}`,
   deviceJoinRequestBody: "Tik om toe te laten of te weigeren.",
+  charmPairTitle: "Een Charm wil verbinden",
+  charmPairBody: (code) => `Controleer of hij ${code} toont en accepteer in de app.`,
   waitingTitle: "Er wacht iets op je",
   openBody: "Tik om te openen.",
   cutBody: "Gestopt voordat het klaar was. Vraag het opnieuw om verder te gaan.",

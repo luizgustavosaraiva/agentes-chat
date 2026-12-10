@@ -63,6 +63,8 @@ export const strings: Partial<PushStrings> = {
   joinRequestBody: "탭해서 승인하거나 거절하세요.",
   deviceJoinRequestTitle: (computer, org) => `${computer}이(가) ${org}에 참여하려고 해요`,
   deviceJoinRequestBody: "탭해서 참여를 허용하거나 거절하세요.",
+  charmPairTitle: "Charm이 연결을 요청합니다",
+  charmPairBody: (code) => `${code}이(가) 표시되는지 확인하고 앱에서 수락하세요.`,
   waitingTitle: "확인할 일이 있어요",
   openBody: "탭해서 여세요.",
   cutBody: "끝내기 전에 멈췄어요. 계속하려면 다시 요청하세요.",

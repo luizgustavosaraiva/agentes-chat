@@ -52,6 +52,9 @@ export interface PushStrings {
   joinRequestBody: string;
   deviceJoinRequestTitle: (computer: string, org: string) => string;
   deviceJoinRequestBody: string;
+  /** `gadget_pair_request`: a Charm sent its person's invitation; the code it shows, to compare. */
+  charmPairTitle: string;
+  charmPairBody: (code: string) => string;
   waitingTitle: string;
   openBody: string;
   /** A reply its computer or a restart cut before the agent wrote anything. */
@@ -200,6 +203,8 @@ export const en: PushStrings = {
   joinRequestBody: "Tap to approve or deny.",
   deviceJoinRequestTitle: (computer, org) => `${computer} wants to join ${org}`,
   deviceJoinRequestBody: "Tap to let it join or deny.",
+  charmPairTitle: "A Charm wants to connect",
+  charmPairBody: (code) => `Check that it shows ${code} and accept in the app.`,
   waitingTitle: "Something is waiting for you",
   openBody: "Tap to open.",
   cutBody: "Stopped before finishing. Ask again to continue.",

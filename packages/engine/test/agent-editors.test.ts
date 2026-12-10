@@ -406,6 +406,20 @@ describe("one change of an agent, or a new one, is decided whole against the age
 });
 
 describe("who changes what of an agent (updateAgent)", () => {
+  test("who edits it picks its voice on voice gadgets; a voice is a provider's name, nothing else", async () => {
+    const w = await world();
+    const ada = await agentOf(w.bia.id, "Ada");
+    await setAgentEditors(f.db, w.bia.id, f.org.id, ada.id, { userIds: [w.eva.id], roleIds: [] });
+    expect(await updateAgent(f.db, w.eva.id, f.org.id, ada.id, { voice: "Achird" })).toMatchObject({ voice: "Achird" });
+    await expect(updateAgent(f.db, w.eva.id, f.org.id, ada.id, { voice: "<script>" })).rejects.toBeInstanceOf(
+      ValidationError,
+    );
+    await expect(updateAgent(f.db, w.rafa.id, f.org.id, ada.id, { voice: "Kore" })).rejects.toBeInstanceOf(
+      ForbiddenError,
+    );
+    expect(await updateAgent(f.db, w.bia.id, f.org.id, ada.id, { voice: null })).toMatchObject({ voice: null });
+  });
+
   test("who it names, by person or by role, changes its instructions and role, nothing that gives it more", async () => {
     const w = await world();
     const ada = await agentOf(w.bia.id, "Ada");

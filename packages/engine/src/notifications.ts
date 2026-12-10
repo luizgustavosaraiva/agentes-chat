@@ -104,6 +104,19 @@ export const NOTIFICATION_KINDS = [
   "catch_up_closed_asker",
   "reaction",
   "machine_connected",
+  /**
+   * A new Charm firmware is on offer for a person's Charm (ADR 0294): one row per Charm (`source.gadgetId`, its name in
+   * `label`), `latest.title` the version, `latest.text` the notes, `latest.reason` `important` when the release asks.
+   * Done once the Charm runs that version or a newer one.
+   */
+  "gadget_update",
+  /**
+   * A Charm sent the invitation this person made and asks to connect (ADR 0294): waiting, one row per pairing code
+   * (`gadget_pair_request:<id>`), the Charm's board in `source.label`, the code it shows in `latest.title` and the
+   * address it asked from in `latest.ip`. Opens the confirm page, where the person compares the code and accepts; done
+   * once accepted, refused or expired.
+   */
+  "gadget_pair_request",
   /** An agent needs a person in its browser (ADR 0040 §6). */
   "browser_handoff",
   /** An agent waits for a secret only that person can give (ADR 0027): `latest.title` its name, `text` its purpose. */
@@ -366,6 +379,8 @@ export interface NotificationSource {
   routineId?: string;
   /** A computer connected to the organization (ADR 0036). */
   machineId?: string;
+  /** A person's Charm (ADR 0294). */
+  gadgetId?: string;
   /** An agent's browser handoff (ADR 0040). */
   handoffId?: string;
   /** Which of the agent's screens it is on, when not its browser (ADR 0058). */

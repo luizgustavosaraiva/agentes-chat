@@ -63,6 +63,7 @@ import {
   parseFrameSocketMessage,
   type ViewerPacer,
 } from "./browser";
+import type { GadgetSocketData, GadgetSockets } from "./gadgets";
 import type { LiveSocketData, LiveSockets } from "./live";
 import type { MachineSocketData, MachineSockets } from "./machines";
 import type { StreamSocketData, StreamSockets } from "./streams";
@@ -112,6 +113,8 @@ export interface RealtimeDeps {
   log: Logger;
   /** Connected computers' runners (`/api/machines/connect`, ADR 0025): same server, own handlers. */
   machines?: MachineSockets;
+  /** Voice gadgets (`/api/gadgets/connect`): same server, own handlers. */
+  gadgets?: GadgetSockets;
   /** The agent browser's live view (ADR 0040, `browser.*` frames); absent = not offered. */
   browserLive?: BrowserLive;
   /** Agents' desktops and terminals (ADR 0058): people's stream sockets and the runners' data sockets. */
@@ -186,12 +189,20 @@ export interface FrameSocketData {
  * Every socket of the server: browsers (`/api/ws`), runners (`/api/machines/connect`), streams (ADR 0058) and live
  * files (ADR 0196).
  */
-export type SocketData = BrowserSocketData | MachineSocketData | StreamSocketData | FrameSocketData | LiveSocketData;
+export type SocketData =
+  | BrowserSocketData
+  | MachineSocketData
+  | GadgetSocketData
+  | StreamSocketData
+  | FrameSocketData
+  | LiveSocketData;
 
 type BrowserSocket = Bun.ServerWebSocket<BrowserSocketData>;
 type MachineSocket = Bun.ServerWebSocket<MachineSocketData>;
 type StreamSocket = Bun.ServerWebSocket<StreamSocketData>;
 const isMachine = (ws: Bun.ServerWebSocket<SocketData>): ws is MachineSocket => ws.data.kind === "machine";
+const isGadget = (ws: Bun.ServerWebSocket<SocketData>): ws is Bun.ServerWebSocket<GadgetSocketData> =>
+  ws.data.kind === "gadget";
 const isFrames = (ws: Bun.ServerWebSocket<SocketData>): ws is Bun.ServerWebSocket<FrameSocketData> =>
   ws.data.kind === "browser.frames";
 const isStream = (ws: Bun.ServerWebSocket<SocketData>): ws is StreamSocket =>
@@ -858,6 +869,9 @@ export function createRealtime(deps: RealtimeDeps) {
       if (deps.machines && path === deps.machines.path) {
         return deps.machines.upgrade(req, server as unknown as Bun.Server<MachineSocketData>);
       }
+      if (deps.gadgets && path === deps.gadgets.path) {
+        return deps.gadgets.upgrade(req, server as unknown as Bun.Server<GadgetSocketData>);
+      }
       if (deps.streams?.paths.has(path)) {
         return deps.streams.upgrade(req, server as unknown as Bun.Server<StreamSocketData>);
       }
@@ -914,6 +928,7 @@ export function createRealtime(deps: RealtimeDeps) {
       async open(socket: Bun.ServerWebSocket<SocketData>) {
         if (isFrames(socket)) return frameSocket.open(socket);
         if (isMachine(socket)) return deps.machines?.open(socket);
+        if (isGadget(socket)) return deps.gadgets?.open(socket);
         if (isStream(socket)) return deps.streams?.open(socket);
         if (isLive(socket)) return deps.live?.open(socket);
         const ws = socket as BrowserSocket;
@@ -1012,6 +1027,7 @@ export function createRealtime(deps: RealtimeDeps) {
       async message(socket: Bun.ServerWebSocket<SocketData>, raw: string | Buffer): Promise<void> {
         if (isFrames(socket)) return frameSocket.message(socket, raw);
         if (isMachine(socket)) return deps.machines?.message(socket, raw);
+        if (isGadget(socket)) return deps.gadgets?.message(socket, raw);
         if (isStream(socket)) return deps.streams?.message(socket, raw);
         if (isLive(socket)) return deps.live?.message(socket, raw);
         const ws = socket as BrowserSocket;
@@ -1123,6 +1139,7 @@ export function createRealtime(deps: RealtimeDeps) {
       async close(socket: Bun.ServerWebSocket<SocketData>, code: number, reason?: string) {
         if (isFrames(socket)) return frameSocket.close(socket);
         if (isMachine(socket)) return deps.machines?.close(socket, code, reason);
+        if (isGadget(socket)) return deps.gadgets?.close(socket);
         if (isStream(socket)) return deps.streams?.close(socket, code);
         if (isLive(socket)) return deps.live?.close(socket);
         const ws = socket as BrowserSocket;

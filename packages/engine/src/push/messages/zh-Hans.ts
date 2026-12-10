@@ -63,6 +63,8 @@ export const strings: Partial<PushStrings> = {
   joinRequestBody: "点按批准或拒绝。",
   deviceJoinRequestTitle: (computer, org) => `${computer} 想加入 ${org}`,
   deviceJoinRequestBody: "点按允许它加入或拒绝。",
+  charmPairTitle: "一个 Charm 想要连接",
+  charmPairBody: (code) => `确认它显示 ${code}，然后在应用中接受。`,
   waitingTitle: "有事等你处理",
   openBody: "点按打开。",
   cutBody: "在完成前停止了。请再问一次以继续。",

@@ -798,6 +798,59 @@ export const envVars = {
       "`on`: tell that speech server when someone starts recording (`POST <LOCAL_SPEECH_URL>/warm`, with the workspace in `X-Agentes-Org`, as every request to it has), so a model it loads on demand is ready when the recording arrives.",
     section: "Chat",
   },
+  GADGET_FIRMWARE_DIR: {
+    schema: z.string().optional(),
+    description:
+      'A folder with the newest voice gadget firmware: `manifest.json` (`{ "version": "0.8.0", "file": "gadget.bin", "notes": "…" }`) and that file. A paired gadget asks for it with its token and updates only when its person confirms on the gadget. Unset, gadgets are told there is no update.',
+    section: "Chat",
+  },
+  GADGET_FIRMWARE_REPO: {
+    schema: z
+      .string()
+      .regex(/^[\w.-]+\/[\w.-]+$/, "owner/name")
+      .optional(),
+    description:
+      "A public GitHub repository (`owner/name`) whose newest release holds Charm firmware (`manifest.json` and one file per board, ADR 0294). The server reads it every 10 minutes, offers it to each Charm and its person, and tells them when a new one comes out; the Charm still installs only when its person confirms. When GitHub doesn't answer, `GADGET_FIRMWARE_DIR` is offered instead.",
+    section: "Chat",
+  },
+  GADGET_SCREEN_DIR: {
+    schema: z.string().optional(),
+    description:
+      "A folder where every picture a person asks of their voice gadget's screen is also saved, as `<gadgetId>.png` (to document the gadget's screens). Unset, pictures are only shown to that person.",
+    section: "Chat",
+  },
+  TTS_PROVIDER: {
+    schema: z.enum(["openai", "gemini", "elevenlabs"]).default("openai"),
+    description:
+      "Who speaks an agent's reply on a voice gadget: `openai` (the OpenAI format at `TTS_URL`: OpenAI, Groq's OpenAI-compatible endpoint, or a server of your own such as an Edge voice service or Kokoro), `gemini` (the Gemini API's speech models, with `TTS_API_KEY`) or `elevenlabs` (with `TTS_API_KEY` and a voice id in `TTS_VOICE`). Without what it needs, gadgets show replies without speaking them.",
+    section: "Chat",
+  },
+  TTS_URL: {
+    schema: z.url().optional(),
+    description:
+      "For `openai`: the server's address (`POST <TTS_URL>/audio/speech`): OpenAI's `https://api.openai.com/v1`, Groq's `https://api.groq.com/openai/v1`, or one of your own. For `gemini` and `elevenlabs`: another address for their API (optional).",
+    section: "Chat",
+    example: "http://tts:5050/v1",
+  },
+  TTS_API_KEY: {
+    schema: z.string().optional(),
+    description:
+      "The voice service's key: sent as a Bearer token (`openai`), `x-goog-api-key` (`gemini`) or `xi-api-key` (`elevenlabs`).",
+    section: "Chat",
+    secret: true,
+  },
+  TTS_MODEL: {
+    schema: z.string().optional(),
+    description:
+      "The voice model. Defaults: `tts-1` (`openai`), `gemini-3.8-flash-lite-tts` (`gemini`; `gemini-3.8-flash-tts` is the richer one), `eleven_multilingual_v2` (`elevenlabs`).",
+    section: "Chat",
+  },
+  TTS_VOICE: {
+    schema: z.string().optional(),
+    description:
+      "The voice: an Edge voice for an Edge service (`pt-BR-ThalitaMultilingualNeural`), OpenAI's (`alloy`, `nova`), Gemini's prebuilt voices (`Kore`, `Puck`; default `Kore`), or an ElevenLabs voice id (required there).",
+    section: "Chat",
+  },
   VOICE_RETENTION_DAYS: {
     schema: z.coerce.number().int().min(0).default(90),
     description:

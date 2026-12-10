@@ -104,6 +104,7 @@ import {
   createUsageToolSource,
   createVaultToolSource,
   createVideos,
+  createVoiceOutSettings,
   createWebhookCallToolSource,
   createWebToolSource,
   createWikiToolSource,
@@ -943,6 +944,22 @@ export function buildEngine(o: EngineOptions) {
   });
   // An audio file an agent opens is heard by the same engines as a voice message.
   artifacts.speech = speech.chain;
+  // Who speaks replies on a voice gadget: the owner's choice in Settings, else the environment's.
+  const voiceOut = createVoiceOutSettings({
+    db,
+    keyWrapper: adapters.keyWrapper,
+    keyWrappers,
+    envOnly: isAgentesCloud(config.PUBLIC_URL),
+    env: config.TTS_PROVIDER
+      ? {
+          provider: config.TTS_PROVIDER,
+          url: config.TTS_URL,
+          apiKey: config.TTS_API_KEY,
+          model: config.TTS_MODEL,
+          voice: config.TTS_VOICE,
+        }
+      : null,
+  });
   const voice: VoiceDeps = {
     db,
     pubsub: adapters.pubsub,
@@ -1112,6 +1129,8 @@ export function buildEngine(o: EngineOptions) {
     githubAccess: githubAppAccess,
     /** Likewise: the speech engines, read before the first voice message. */
     speech,
+    /** Who speaks replies on voice gadgets: the owner's choice in Settings, else the environment's. */
+    voiceOut,
     /** The helper on this computer (null on agentes.chat's servers). */
     speechLocal,
     voice,

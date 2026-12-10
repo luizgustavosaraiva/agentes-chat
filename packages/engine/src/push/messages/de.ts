@@ -64,6 +64,8 @@ export const strings: Partial<PushStrings> = {
   joinRequestBody: "Tippe, um freizugeben oder abzulehnen.",
   deviceJoinRequestTitle: (computer, org) => `${computer} möchte ${org} beitreten`,
   deviceJoinRequestBody: "Tippe, um es beitreten zu lassen oder abzulehnen.",
+  charmPairTitle: "Ein Charm möchte sich verbinden",
+  charmPairBody: (code) => `Prüfe, dass er ${code} zeigt, und nimm ihn in der App an.`,
   waitingTitle: "Etwas wartet auf dich",
   openBody: "Tippe zum Öffnen.",
   cutBody: "Vor dem Ende gestoppt. Frag noch einmal, um weiterzumachen.",
