@@ -30,6 +30,7 @@ import {
 } from "@agenteschat/ui";
 import { type ReactNode, useEffect, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { GadgetVoiceSection } from "@/components/GadgetVoice";
 import { ErrorState, LoadingList } from "@/components/Loading";
 import { useOrg } from "@/components/org-context";
 import { copyText } from "@/lib/context-menu";
@@ -111,6 +112,7 @@ export function VoiceSettingsSection() {
           <VoiceEngine view={view} local={local.data ?? null} />
         </Section>
       )}
+      <GadgetVoiceSection />
     </Card>
   );
 }

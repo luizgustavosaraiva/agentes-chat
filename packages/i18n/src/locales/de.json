@@ -6311,6 +6311,9 @@
       "catchUpClosedAskerTaskAny": "<b>{{name}}</b> hat nicht geantwortet: {{who}} hat die Aufgabe abgebrochen",
       "machineConnected": "<b>{{name}}</b> hat den Computer <b>{{label}}</b> verbunden",
       "machineConnectedAny": "<b>{{name}}</b> hat einen Computer verbunden",
+      "gadgetUpdate": "Version <b>{{version}}</b> ist für deinen Charm <b>{{label}}</b> verfügbar",
+      "gadgetUpdateImportant": "Wichtiges Update <b>{{version}}</b> für deinen Charm <b>{{label}}</b>",
+      "gadgetPairRequest": "Dein Charm <b>{{label}}</b> möchte sich verbinden, mit dem Code <b>{{code}}</b>",
       "browserHandoff": "<b>{{name}}</b> braucht dich im Browser",
       "secretRequest": "<b>{{name}}</b> hat dich um ein Secret gebeten",
       "desktopHandoff": "<b>{{name}}</b> braucht dich am Computer",
@@ -6698,7 +6701,8 @@
         "brain": "Denkt mit",
         "brainWith": "Denkt mit {{plan}}",
         "browser": "Browser",
-        "effort": "Aufwand {{level}}"
+        "effort": "Aufwand {{level}}",
+        "voice": "Stimme auf Charms"
       },
       "browser": {
         "off": "surft nicht im Web",
@@ -6711,7 +6715,8 @@
         "brain": "Ändern, wer denkt",
         "computer": "Ändern, wo er arbeitet",
         "computer_female": "Ändern, wo sie arbeitet",
-        "browser": "Browser ändern"
+        "browser": "Browser ändern",
+        "voice": "Stimme auf Charms ändern"
       },
       "saved": {
         "brain": "{{name}} denkt jetzt mit {{brain}}.",
@@ -12563,7 +12568,78 @@
       "ownerPhone": "Wähle es unter Einstellungen › Sprachnachrichten im Web oder in der Desktop-App. Bis dahin gehen Sprachnachrichten als Audio, das alle abspielen können, und Agenten hören sie nicht."
     }
   },
+  "agentVoice": {
+    "title": "Stimme am Charm",
+    "subtitle": "Wie es auf Sprach-Charms spricht",
+    "server": "Stimme des Servers ({{voice}})",
+    "serverHint": "Für jeden Agenten ohne eigene Stimme",
+    "serverPlain": "Stimme des Servers",
+    "hear": "Anhören",
+    "sample": "Hallo! Ich bin {{name}}, und das ist meine Stimme."
+  },
   "voiceSetup": {
+    "gadget": {
+      "title": "Stimme der Charms",
+      "providerHint": {
+        "gemini": "30 Stimmen, die Portugiesisch sprechen, mit einem Google-AI-Studio-Schlüssel",
+        "elevenlabs": "Die Stimmen deines Kontos, auch geklonte",
+        "openai": "OpenAI oder ein Server im selben Format (Groq, Edge, Kokoro)"
+      },
+      "url": "Serveradresse",
+      "urlHint": "OpenAI: https://api.openai.com/v1. Groq: https://api.groq.com/openai/v1. Oder ein eigener Sprachserver.",
+      "keyKept": "Gespeicherter Schlüssel endet auf {{hint}}. Leer lassen, um ihn zu behalten.",
+      "keyServer": "Der auf dem Server eingerichtete Schlüssel wird verwendet. Leer lassen, um ihn zu behalten.",
+      "voice": "Stimme",
+      "voicePick": "Stimme wählen",
+      "voiceSearch": "Stimmen suchen",
+      "voiceNone": "Keine Stimme mit diesem Namen",
+      "styles": {
+        "bright": "Hell",
+        "upbeat": "Fröhlich",
+        "informative": "Sachlich",
+        "firm": "Bestimmt",
+        "excitable": "Begeistert",
+        "youthful": "Jugendlich",
+        "breezy": "Locker",
+        "easygoing": "Gelassen",
+        "breathy": "Hauchig",
+        "clear": "Klar",
+        "smooth": "Sanft",
+        "gravelly": "Rau",
+        "soft": "Weich",
+        "even": "Ausgeglichen",
+        "mature": "Reif",
+        "forward": "Direkt",
+        "friendly": "Freundlich",
+        "casual": "Lässig",
+        "gentle": "Behutsam",
+        "lively": "Lebhaft",
+        "knowledgeable": "Kundig",
+        "warm": "Warm"
+      },
+      "model": "Modell",
+      "defaultModel": "Standard des Anbieters",
+      "hear": "Anhören",
+      "save": "Speichern",
+      "forget": "Vergessen",
+      "saved": "Gespeichert. Charms sprechen ab ihrer nächsten Antwort mit dieser Stimme.",
+      "sample": "Hallo, so werde ich auf deinem Charm klingen.",
+      "inUse": "Aktiv: {{provider}}, Stimme {{voice}}",
+      "inUseEnv": "Aktiv: die Einstellung des Servers ({{provider}}, Stimme {{voice}})",
+      "none": "Noch keine Stimme: Charms zeigen Antworten als Text",
+      "defaultVoice": "Standard",
+      "paidOnly": "Bezahlter Tarif",
+      "errors": {
+        "failed": "Der Sprachanbieter hat mit diesen Angaben nicht gesprochen. Prüfe Schlüssel, Adresse und Stimme.",
+        "keyInvalid": "Der Anbieter hat den Schlüssel abgelehnt. Prüfe, ob er vollständig kopiert wurde, oder erstelle einen neuen.",
+        "keyPermissions": "Dem Schlüssel fehlen Berechtigungen. Erstelle bei ElevenLabs einen mit Text to Speech und Lesezugriff auf Voices und Models.",
+        "noCredit": "Das Konto beim Sprachanbieter hat keine Credits mehr. Warte auf die monatliche Erneuerung oder wechsle den Tarif.",
+        "voicePaid": "Diese Stimme funktioniert nur im bezahlten Tarif des Anbieters. Wähle eine andere Stimme oder wechsle den Tarif.",
+        "voiceMissing": "Diese Stimme gibt es beim Anbieter nicht mehr. Wähle eine andere.",
+        "busy": "Der Sprachanbieter ist gerade ausgelastet. Versuche es in ein paar Sekunden noch einmal.",
+        "blocked": "Der Anbieter hat das kostenlose Konto wegen ungewöhnlicher Aktivität gesperrt, was bei Aufrufen von Servern oft passiert. Ein bezahlter Tarif löst das."
+      }
+    },
     "title": "Was Sprache in Text umwandelt",
     "switch": {
       "title": "Sprachnachrichten",
@@ -18315,7 +18391,8 @@
       "label": "Anzeigen",
       "all": "Alle",
       "computers": "Computer",
-      "phones": "Handys"
+      "phones": "Handys",
+      "gadgets": "Charms"
     },
     "how": "So funktionieren Geräte",
     "back": "Geräte",
@@ -18399,6 +18476,45 @@
     },
     "helpUseHint": "Nur als Reserve: Deine Agenten kommen hierher, wenn der Computer des Teams voll oder weg ist. Zuerst für meine Agenten: Ihre Anfragen, Routinen und langen Arbeiten starten hier, sobald er frei ist, und Antworten an Personen nur, wenn der des Teams voll oder weg ist. Beide nutzen die KI-Konten, die auf diesem Computer angemeldet sind.",
     "helpUseTeamHint": "Nur als Reserve: Die Agenten aller Personen kommen hierher, wenn ihr Computer voll oder weg ist, mit dem KI-Konto, das ihr Besitzer auf diesem Computer angemeldet hat. Zuerst für meine Agenten: Die Anfragen, Routinen und langen Arbeiten deiner Agenten starten hier, sobald er frei ist.",
+    "gadgets": {
+      "title": "Charms",
+      "kind": "Charm · {{model}}",
+      "errors": {
+        "notFound": "Diesen Charm gibt es nicht mehr. Lade die Seite neu.",
+        "offline": "Der Charm ist nicht verbunden. Schalte ihn ein und prüfe sein WLAN.",
+        "screenTimeout": "Der Charm hat seinen Bildschirm nicht rechtzeitig gesendet. Prüfe, ob er eingeschaltet ist, und versuche es erneut.",
+        "codeNotFound": "Dieser Code ist unbekannt oder abgelaufen. Beginne auf dem Charm von vorn.",
+        "noRightHand": "Der Assistent dieses Workspaces kann gerade nicht mit dir sprechen.",
+        "agentUnavailable": "Dieser Agent kann über den Charm nicht mit dir sprechen.",
+        "tooManyInvites": "Du hast zu viele offene Charm-Einladungen. Nutze eine oder warte, bis sie ablaufen.",
+        "invitedElsewhere": "Dieser Charm wurde von jemand anderem oder für einen anderen Workspace eingeladen. Nur diese Person kann ihn annehmen."
+      },
+      "ready": "Verbunden",
+      "offline": "Offline",
+      "busy": "Wird aktualisiert",
+      "version": "Version {{version}}",
+      "available": "Neue Version: {{version}}",
+      "onlyYou": "Nur du",
+      "screen": "Bildschirm ansehen",
+      "screenTitle": "Bildschirm von {{name}}",
+      "screenText": "Was der Charm gerade zeigt. Er sendet das Bild nur, wenn du darum bittest.",
+      "screenAlt": "Der Bildschirm des Charms",
+      "screenLive": "Live",
+      "screenAgain": "Neues Bild",
+      "screenDownload": "PNG herunterladen",
+      "screenTimeout": "Der Charm hat seinen Bildschirm nicht gesendet. Er braucht Firmware 0.16.0 oder neuer: aktualisiere ihn über das Menü ⋯.",
+      "screenOffline": "Der Charm ist offline. Schalte ihn ein und versuche es noch einmal.",
+      "update": "Auf {{version}} aktualisieren",
+      "updateHint": "Dein Charm installiert sie jetzt und startet neu. Lass ihn eingeschaltet.",
+      "asked": "An den Charm gesendet",
+      "installing": "{{version}} wird installiert · der Charm startet von selbst neu",
+      "busyText": "Der Charm ist in einem Gespräch: versuche es, wenn es vorbei ist",
+      "failed": "Nicht aktualisiert: {{why}}",
+      "offlineHint": "Schalte den Charm ein, um ihn zu aktualisieren",
+      "remove": "Entfernen",
+      "removeTitle": "{{name}} entfernen?",
+      "removeText": "Er spricht sofort nicht mehr mit deinen Agenten. Um ihn wieder zu nutzen, kopple ihn erneut."
+    },
     "helpWorkspace": "Computer helfen, wenn der Computer des Teams voll oder weg ist",
     "helpWorkspaceHint": "Jeder Computer hilft nur, wenn sein Besitzer es erlaubt. Aus: Keiner hilft, egal was sein Besitzer gewählt hat.",
     "shareInternet": "Agenten nutzen die Internetverbindung dieses Computers",
@@ -18634,7 +18750,20 @@
       "android": "Android-Handy",
       "androidLine": "Über einen beliebigen verbundenen Computer",
       "iphone": "iPhone",
-      "iphoneLine": "Über einen Mac"
+      "iphoneLine": "Über einen Mac",
+      "charms": "Sprach-Gadgets",
+      "charm": "Agentes Charm",
+      "charmLine": "Das Sprach-Gadget: im Browser installieren und hier annehmen"
+    },
+    "charm": {
+      "title": "Einen Charm verbinden",
+      "step1": "Schließe den Charm mit einem USB-C-Datenkabel an diesen Computer an.",
+      "step2": "Öffne die Installationsseite. Sie schreibt Firmware, WLAN, die Adresse dieses Servers und deine Einladung auf den Charm.",
+      "step2Type": "Nutze auf der Installationsseite des Charm unter Verbinden diesen Server und diese Einladung:",
+      "making": "Deine Einladung wird erstellt",
+      "open": "Installationsseite öffnen",
+      "step3": "Der Charm bittet um Verbindung und du hörst es hier, mit einem Ton. Prüfe, ob der Code mit dem Bildschirm des Charm übereinstimmt, und nimm an.",
+      "once": "Einladung {{code}}, für einen Charm, bis {{time}}."
     },
     "computer": {
       "title": "Einen anderen Computer verbinden",
@@ -19058,6 +19187,26 @@
     },
     "titleCloud": "{{name}} antwortet seit {{ago}} nicht mehr",
     "cloudSub": "Wir kümmern uns darum"
+  },
+  "gadgetConnect": {
+    "title": "Diesen Charm verbinden?",
+    "lead": "Prüfe, ob der Code derselbe ist wie auf dem Bildschirm des Charms.",
+    "code": "Code",
+    "talksTo": "Er spricht für dich mit {{name}} und den anderen Agenten, mit denen du sprichst, jeweils in deiner DM mit ihnen.",
+    "model": "Modell {{model}} · Firmware {{firmware}}",
+    "warning": "Akzeptiere nur, wenn der Charm gerade bei dir ist.",
+    "org": "Workspace",
+    "confirm": "Akzeptieren",
+    "deny": "Das war ich nicht",
+    "loading": "Charm wird gesucht…",
+    "expiredTitle": "Code abgelaufen",
+    "expired": "Dieser Code ist abgelaufen. Lass dir am Charm einen neuen geben.",
+    "missing": "Der Code fehlt. Scanne den QR-Code auf dem Charm.",
+    "doneTitle": "Charm verbunden",
+    "done": "Fertig. Der Charm kann jetzt mit {{name}} sprechen.",
+    "deniedTitle": "Nicht verbunden",
+    "denied": "Der Charm wurde nicht verbunden. Wenn es nicht deiner war, hat niemand Zugriff bekommen.",
+    "home": "Zu agentes"
   },
   "connect": {
     "title": "Diesen Computer verbinden?",

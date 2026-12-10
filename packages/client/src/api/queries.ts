@@ -275,6 +275,8 @@ import type {
   ThreadPatch,
   ToolDecision,
   UnreadEvent,
+  VoiceOutInput,
+  VoiceOutView,
   WebhookProvider,
   WebhookSetup,
   WifiPairing,
@@ -837,6 +839,38 @@ function useSpeechKeyChange<T>(change: (api: ApiClient, input: T) => Promise<Spe
 export const useSaveSpeechKey = () =>
   useSpeechKeyChange((api, input: SpeechKeyInput) => api.system.saveSpeechKey(input), true);
 export const useRemoveSpeechKey = () => useSpeechKeyChange<void>((api) => api.system.removeSpeechKey());
+
+/** The voice of voice gadgets: `null` for everyone but the installation's owner on a self-hosted server. */
+export const useVoiceOut = () => {
+  const api = useApi();
+  return useQuery({ queryKey: keys.voiceOut, queryFn: () => api.system.voiceOut() });
+};
+/** The voices an agent can speak in on voice gadgets; `null` where gadgets have no voice (or on agentes.chat). */
+export const useAgentVoices = (enabled = true) => {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.agentVoices,
+    queryFn: () => api.system.agentVoices(),
+    enabled,
+    staleTime: 5 * 60_000,
+  });
+};
+function useVoiceOutChange<T>(change: (api: ApiClient, input: T) => Promise<VoiceOutView>) {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: T) => change(api, input),
+    onSuccess: (view) => {
+      qc.setQueryData(keys.voiceOut, view);
+      // The voices each agent can pick come from the provider just saved (or none, once it is forgotten).
+      void qc.invalidateQueries({ queryKey: keys.agentVoices });
+    },
+    // A refused key is said under its field.
+    meta: { silent: true },
+  });
+}
+export const useSaveVoiceOut = () => useVoiceOutChange((api, input: VoiceOutInput) => api.system.saveVoiceOut(input));
+export const useRemoveVoiceOut = () => useVoiceOutChange<void>((api) => api.system.removeVoiceOut());
 
 /** The speech model on this server's computer (ADR 0100), for its owner; polled while it downloads or starts. */
 export const useSpeechLocal = (enabled = true) => {
@@ -1691,6 +1725,7 @@ function agentPatchOf(input: Partial<AgentInput>, agent: Agent): Partial<Agent> 
   if (input.editors !== undefined) patch.editors = input.editors;
   if (input.appearance !== undefined) patch.appearance = { ...agent.appearance, ...input.appearance };
   if (input.mediaReplies !== undefined) patch.mediaReplies = input.mediaReplies;
+  if (input.voice !== undefined) patch.voice = input.voice;
   if (input.brakes !== undefined) patch.brakes = { ...BRAKES_DEFAULTS, ...agent.brakes, ...input.brakes };
   // Null follows the workspace's level again: which one that is, the answer says.
   if (input.approvalsLevel) {
@@ -7730,6 +7765,78 @@ export function useDenyDevice() {
     mutationFn: (userCode: string) => api.machines.denyDevice(userCode),
     meta: { silent: true },
   });
+}
+
+/** `/conectar-gadget?code=`: the gadget that made this code. */
+export const useGadgetPairRequest = (userCode: string) => {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.gadgetPair(userCode),
+    queryFn: () => api.gadgets.pairRequest(userCode),
+    enabled: userCode.length > 0,
+    retry: false,
+    staleTime: Number.POSITIVE_INFINITY,
+    meta: { quiet: true },
+  });
+};
+
+/** "Aceitar": the gadget will talk to this workspace's assistant for the person. */
+export function useConfirmGadget() {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: { orgId: string; userCode: string }) => api.gadgets.confirm(input.orgId, input.userCode),
+    meta: { silent: true },
+    onSuccess: (_g, input) => void qc.invalidateQueries({ queryKey: keys.gadgets(input.orgId) }),
+  });
+}
+
+/**
+ * The person's gadgets and the firmware the server offers. Asked every 5 s while an update runs (the gadget restarts
+ * and comes back on the new version), else every 30 s, so "online" follows the gadget.
+ */
+export const useGadgets = (orgId: string) => {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.gadgets(orgId),
+    queryFn: () => api.gadgets.list(orgId),
+    refetchInterval: (q) =>
+      q.state.data?.gadgets.some((g) => g.update?.state === "asked" || g.update?.state === "installing")
+        ? 5_000
+        : 30_000,
+  });
+};
+
+/** "Atualizar" on a gadget: it installs the offered firmware now. */
+export function useUpdateGadget(orgId: string) {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (gadgetId: string) => api.gadgets.update(orgId, gadgetId),
+    onSettled: () => void qc.invalidateQueries({ queryKey: keys.gadgets(orgId) }),
+  });
+}
+
+/** "Remover": the gadget's token stops working at once. */
+export function useRemoveGadget(orgId: string) {
+  const api = useApi();
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (gadgetId: string) => api.gadgets.remove(orgId, gadgetId),
+    onSettled: () => void qc.invalidateQueries({ queryKey: keys.gadgets(orgId) }),
+  });
+}
+
+/** "Conectar um Charm": a new invitation each time, kept by the flow that asked. */
+export function useCreateGadgetInvite(orgId: string) {
+  const api = useApi();
+  return useMutation({ mutationFn: () => api.gadgets.invite(orgId), meta: { silent: true } });
+}
+
+/** "Não fui eu", for a gadget. */
+export function useDenyGadget() {
+  const api = useApi();
+  return useMutation({ mutationFn: (userCode: string) => api.gadgets.deny(userCode), meta: { silent: true } });
 }
 
 /** The newest desktop app build (`null`: none published, or the server can't read releases). */

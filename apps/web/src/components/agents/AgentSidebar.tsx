@@ -2,6 +2,7 @@ import type { Agent, Routine } from "@agenteschat/client";
 import {
   browserSiteUrl,
   useAgentDetail,
+  useAgentVoices,
   useBrowserHandoffMutations,
   useComputerSetup,
   useDesktopPicture,
@@ -32,6 +33,7 @@ import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AgentAvatar } from "@/components/AgentAvatar";
 import { usd } from "@/components/AgentFields";
+import { AgentVoicePicker } from "@/components/AgentVoice";
 import { stepText } from "@/components/browser/BrowserCard";
 import { useAgentComputer } from "@/components/computer/facts";
 import { useOpenComputer } from "@/components/computer/open";
@@ -88,6 +90,7 @@ export function AgentSidebar({
             <RightHandMineRow agent={agent} />
           </Section>
         )}
+        <VoiceSection agent={agent} />
         <RecentFiles channelId={channelId} files={files} alone={!details && !isRightHand(agent)} />
         {details && !isRightHand(agent) && <UsageSection agent={agent} />}
       </Sections>
@@ -478,6 +481,17 @@ function UsageSection({ agent }: { agent: Agent }) {
   return (
     <Section id="usage" title={t("agentSide.usage")} action={<span className="side-sec__value ac-num">{value}</span>}>
       <Meter value={used} max={100} label={t("agentSide.usage")} />
+    </Section>
+  );
+}
+
+/** Its voice on Charms, where they have one: who edits the agent picks it here too. */
+function VoiceSection({ agent }: { agent: Agent }) {
+  const { t } = useTranslation();
+  if (!useAgentVoices().data) return null;
+  return (
+    <Section id="voice" title={t("agentVoice.title")}>
+      <AgentVoicePicker agent={agent} />
     </Section>
   );
 }

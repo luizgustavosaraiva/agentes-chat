@@ -328,6 +328,8 @@ export function notificationHref(
   if (n.kind === "right_hand_paused") return "/settings/right-hand";
   // An update of a skill from its link: the skill's page, where what waits is applied.
   if (n.kind === "skill_update") return isSafeId(s.skillId) ? `/settings/skills/${s.skillId}` : "/settings/skills";
+  // The phone has no Charm screens: a Charm's update and its request to connect open Devices (accepting is on the web).
+  if (n.kind === "gadget_update" || n.kind === "gadget_pair_request") return "/settings/devices";
   if (n.kind === "machine_connected")
     return isSafeId(s.machineId) ? `/settings/devices/${s.machineId}` : "/settings/devices";
   // A device's notice (someone's agent on it, asking for it, waiting for it, a computer asking to join): the device.

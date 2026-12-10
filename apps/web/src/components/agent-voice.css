@@ -1,0 +1,15 @@
+/* The agent's voice on voice gadgets: the list fills the line, Ouvir beside it. */
+.agent-voice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.agent-voice__line {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+.agent-voice__select {
+  flex: 1;
+  min-width: 0;
+}

@@ -28,13 +28,14 @@ import { useOrg } from "@/components/org-context";
 import { ThisMacButton, useAgentsHere } from "@/components/ThisMac";
 import { inDesktopApp } from "@/lib/desktop";
 import { publicOrigin } from "@/lib/public-origin";
+import { CharmFlow } from "./ConnectCharm";
 import { AndroidFlow, IphoneFlow } from "./ConnectPhone";
 import { Joined, JoinRequestForm } from "./dialogs";
 import { FlowFooter, type FlowProps } from "./flow";
 import { useConnectLink, useDevices, useLinkState } from "./queries";
 import { ComputerShareSwitch } from "./ShareSwitch";
 
-export type ConnectStep = "choose" | "this" | "server" | "computer" | "link" | "android" | "iphone";
+export type ConnectStep = "choose" | "this" | "server" | "computer" | "link" | "android" | "iphone" | "charm";
 /** Which flow the dialog opens on, and the computer a phone flow starts with. */
 export interface ConnectStart {
   step: ConnectStep;
@@ -42,7 +43,7 @@ export interface ConnectStart {
 }
 
 /**
- * "Connect a device": a chooser (this computer, another computer, a server, an Android phone, an iPhone), then each
+ * "Connect a device": a chooser (this computer, another computer, a server, an Android phone, an iPhone, a Charm), then each
  * flow in place. Back goes to the chooser when the dialog started there; the × and Cancel always close it.
  */
 export function ConnectDialog({ start, onClose }: { start: ConnectStart | null; onClose: () => void }) {
@@ -86,6 +87,8 @@ export function ConnectDialog({ start, onClose }: { start: ConnectStart | null; 
           <LinkFlow key={step} kind={step === "server" ? "server" : "computer"} shell={lineShell} {...flowProps} />
         ) : step === "computer" ? (
           <ComputerFlow {...flowProps} onLine={toLine} />
+        ) : step === "charm" ? (
+          <CharmFlow {...flowProps} />
         ) : step === "android" ? (
           <AndroidFlow {...flowProps} hostId={start.hostId ?? null} onConnectComputer={() => setStep("choose")} />
         ) : (
@@ -100,6 +103,12 @@ const systemMark = (platform: ReturnType<typeof platformOf>) => (platform === "m
 function FlowMark({ step }: { step: ConnectStep }) {
   if (step === "this")
     return <ProviderLogo id={systemMark(platformOf(navigator.userAgent))} size="sm" className="dv-tile" />;
+  if (step === "charm")
+    return (
+      <span className="ac-brand ac-brand--sm ac-brand--mono" aria-hidden="true">
+        <Icon name="mic" size={16} />
+      </span>
+    );
   if (step === "computer" || step === "link")
     return (
       <span className="ac-brand ac-brand--sm ac-brand--mono" aria-hidden="true">
@@ -225,6 +234,21 @@ function Chooser({ onPick, onClose }: { onPick: (step: ConnectStep) => void; onC
                 <ProviderLogo id="apple" size="sm" className="dv-tile" />,
                 t("devices.choose.iphone"),
                 t("devices.choose.iphoneLine"),
+              ),
+            ]}
+          />
+        </section>
+        <section aria-labelledby="dv-ch-charms">
+          <GroupHeading level={3} id="dv-ch-charms" title={t("devices.choose.charms")} />
+          <OptionLinks
+            options={[
+              option(
+                "charm",
+                <span className="ac-brand ac-brand--sm ac-brand--mono" aria-hidden="true">
+                  <Icon name="mic" size={16} />
+                </span>,
+                t("devices.choose.charm"),
+                t("devices.choose.charmLine"),
               ),
             ]}
           />

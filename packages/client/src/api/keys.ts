@@ -10,6 +10,8 @@ export const keys = {
   /** The installation's GIPHY key (ADR 0091), not a workspace's: it stays when switching organizations. */
   gifKey: ["gif-key"] as const,
   speechKey: ["speech-key"] as const,
+  voiceOut: ["voice-out"] as const,
+  agentVoices: ["voice-out", "agent-voices"] as const,
   speechLocal: ["speech-local"] as const,
   authConfig: ["auth-config"] as const,
   supportChatIdentity: ["support-chat", "identity"] as const,
@@ -172,6 +174,8 @@ export const keys = {
   computerSetup: (orgId: string) => ["org", orgId, "computer-setup"] as const,
   /** A computer's device code (`/conectar`): not under an organization, it is picked on that page. */
   machineDevice: (userCode: string) => ["machine-device", userCode] as const,
+  gadgets: (orgId: string) => ["org", orgId, "gadgets"] as const,
+  gadgetPair: (userCode: string) => ["gadget-pair", userCode] as const,
   /** Settings → AI apps: mine, or the whole workspace's (`all`), both under `apps`. */
   apps: (orgId: string, all = false) => ["org", orgId, "apps", all ? "all" : "mine"] as const,
   /** Settings › Integrations (ADR 0251). */

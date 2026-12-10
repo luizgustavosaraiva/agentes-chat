@@ -433,6 +433,7 @@ export type OpenTarget =
       };
     }
   | { to: "/org/$orgId/home"; search?: { widget: string } }
+  | { to: "/conectar-charm"; search: { code: string } }
   | { to: "/org/$orgId/dashboards" }
   | { to: "/org/$orgId/dashboards/$dashboardId"; params: { dashboardId: string }; search?: { widget: string } }
   | { to: "/org/$orgId/settings/$section"; params: { section: "skills" }; search?: { skill: string } };
@@ -565,6 +566,13 @@ export function openTarget(n: AppNotification): OpenTarget | null {
   )
     return s.machineId
       ? { to: "/org/$orgId/settings/computers/$machineId", params: { machineId: s.machineId } }
+      : { to: "/org/$orgId/settings/$section", params: { section: "computers" } };
+  // A new firmware for a Charm: Devices, where it is installed (ADR 0294).
+  if (n.kind === "gadget_update") return { to: "/org/$orgId/settings/$section", params: { section: "computers" } };
+  // A Charm asks to connect: the page that shows its code and accepts it, the invitation's workspace picked.
+  if (n.kind === "gadget_pair_request")
+    return n.latest.title
+      ? { to: "/conectar-charm", search: { code: n.latest.title } }
       : { to: "/org/$orgId/settings/$section", params: { section: "computers" } };
   // Someone asks for a browser profile for an agent: the computers, where profiles are given.
   if (n.kind === "browser_profile_request")

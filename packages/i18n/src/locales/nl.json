@@ -6310,6 +6310,9 @@
       "catchUpClosedAskerTaskAny": "<b>{{name}}</b> heeft niet geantwoord: {{who}} heeft de taak geannuleerd",
       "machineConnected": "<b>{{name}}</b> heeft de computer <b>{{label}}</b> gekoppeld",
       "machineConnectedAny": "<b>{{name}}</b> heeft een computer gekoppeld",
+      "gadgetUpdate": "Versie <b>{{version}}</b> is beschikbaar voor je Charm <b>{{label}}</b>",
+      "gadgetUpdateImportant": "Belangrijke update <b>{{version}}</b> voor je Charm <b>{{label}}</b>",
+      "gadgetPairRequest": "Je Charm <b>{{label}}</b> vraagt om te verbinden, met de code <b>{{code}}</b>",
       "browserHandoff": "<b>{{name}}</b> heeft je nodig in de browser",
       "secretRequest": "<b>{{name}}</b> heeft je om een geheim gevraagd",
       "desktopHandoff": "<b>{{name}}</b> heeft je nodig op de computer",
@@ -6705,7 +6708,8 @@
         "brain": "Denkt met",
         "brainWith": "Denkt met {{plan}}",
         "browser": "Browser",
-        "effort": "Inspanning: {{level}}"
+        "effort": "Inspanning: {{level}}",
+        "voice": "Stem op Charms"
       },
       "browser": {
         "off": "surft niet op websites",
@@ -6719,7 +6723,8 @@
         "brain": "Wijzigen wie denkt",
         "computer": "Wijzigen waar hij werkt",
         "computer_female": "Wijzigen waar zij werkt",
-        "browser": "Browser wijzigen"
+        "browser": "Browser wijzigen",
+        "voice": "Stem op Charms wijzigen"
       },
       "saved": {
         "brain": "{{name}} denkt nu met {{brain}}.",
@@ -12631,7 +12636,78 @@
       "ownerPhone": "Kies het in Instellingen › Spraak op het web of in de desktop-app. Tot dan gaan spraakberichten als audio die iedereen kan afspelen, en horen agents ze niet."
     }
   },
+  "agentVoice": {
+    "title": "Stem op de Charm",
+    "subtitle": "Hoe het praat op spraakgadgets",
+    "server": "Stem van de server ({{voice}})",
+    "serverHint": "Voor elke agent zonder eigen stem",
+    "serverPlain": "Stem van de server",
+    "hear": "Luisteren",
+    "sample": "Hoi! Ik ben {{name}}, en dit is mijn stem."
+  },
   "voiceSetup": {
+    "gadget": {
+      "title": "Stem van de Charms",
+      "providerHint": {
+        "gemini": "30 stemmen die Portugees spreken, met een Google AI Studio-sleutel",
+        "elevenlabs": "De stemmen van je account, ook gekloonde",
+        "openai": "OpenAI, of een server in hetzelfde formaat (Groq, Edge, Kokoro)"
+      },
+      "url": "Serveradres",
+      "urlHint": "OpenAI: https://api.openai.com/v1. Groq: https://api.groq.com/openai/v1. Of een eigen spraakserver.",
+      "keyKept": "Opgeslagen sleutel eindigt op {{hint}}. Laat leeg om hem te houden.",
+      "keyServer": "De sleutel van de server wordt gebruikt. Laat leeg om hem te houden.",
+      "voice": "Stem",
+      "voicePick": "Kies een stem",
+      "voiceSearch": "Stemmen zoeken",
+      "voiceNone": "Geen stem met die naam",
+      "styles": {
+        "bright": "Helder",
+        "upbeat": "Vrolijk",
+        "informative": "Informatief",
+        "firm": "Stevig",
+        "excitable": "Enthousiast",
+        "youthful": "Jeugdig",
+        "breezy": "Luchtig",
+        "easygoing": "Ontspannen",
+        "breathy": "Hees fluisterend",
+        "clear": "Duidelijk",
+        "smooth": "Soepel",
+        "gravelly": "Schor",
+        "soft": "Zacht",
+        "even": "Evenwichtig",
+        "mature": "Volwassen",
+        "forward": "Direct",
+        "friendly": "Vriendelijk",
+        "casual": "Informeel",
+        "gentle": "Lief",
+        "lively": "Levendig",
+        "knowledgeable": "Deskundig",
+        "warm": "Warm"
+      },
+      "model": "Model",
+      "defaultModel": "Standaard van de aanbieder",
+      "hear": "Beluisteren",
+      "save": "Opslaan",
+      "forget": "Vergeten",
+      "saved": "Opgeslagen. Charms spreken vanaf hun volgende antwoord met deze stem.",
+      "sample": "Hoi, zo ga ik klinken op je Charm.",
+      "inUse": "In gebruik: {{provider}}, stem {{voice}}",
+      "inUseEnv": "In gebruik: de instelling van de server ({{provider}}, stem {{voice}})",
+      "none": "Nog geen stem: Charms tonen antwoorden als tekst",
+      "defaultVoice": "standaard",
+      "paidOnly": "Betaald abonnement",
+      "errors": {
+        "failed": "De spraakaanbieder sprak niet met deze gegevens. Controleer de sleutel, het adres en de stem.",
+        "keyInvalid": "De aanbieder heeft de sleutel geweigerd. Controleer of hij volledig is gekopieerd, of maak een nieuwe.",
+        "keyPermissions": "De sleutel mist rechten. Maak bij ElevenLabs een sleutel met Text to Speech en leesrechten op Voices en Models.",
+        "noCredit": "Het account bij de spraakaanbieder heeft geen tegoed meer. Wacht op de maandelijkse verlenging of kies een ander abonnement.",
+        "voicePaid": "Deze stem werkt alleen met het betaalde abonnement van de aanbieder. Kies een andere stem of een ander abonnement.",
+        "voiceMissing": "Deze stem bestaat niet meer bij de aanbieder. Kies een andere.",
+        "busy": "De spraakaanbieder is nu bezet. Probeer het over een paar seconden opnieuw.",
+        "blocked": "De aanbieder heeft het gratis account geblokkeerd wegens ongebruikelijke activiteit, wat vaak gebeurt bij aanroepen vanaf servers. Een betaald abonnement lost het op."
+      }
+    },
     "title": "Wat spraak omzet in tekst",
     "switch": {
       "title": "Spraakberichten",
@@ -18380,7 +18456,8 @@
       "label": "Tonen",
       "all": "Alle",
       "computers": "Computers",
-      "phones": "Telefoons"
+      "phones": "Telefoons",
+      "gadgets": "Charms"
     },
     "how": "Zo werken apparaten",
     "back": "Apparaten",
@@ -18464,6 +18541,45 @@
     },
     "helpUseHint": "Alleen als reserve: je agents komen hierheen als de computer van het team vol of weg is. Eerst voor mijn agents: hun vragen, routines en lange taken beginnen hier zodra hij vrij is, en antwoorden aan mensen alleen als die van het team vol of weg is. Beide gebruiken de AI-accounts die op deze computer zijn aangemeld.",
     "helpUseTeamHint": "Alleen als reserve: de agents van iedereen komen hierheen als hun computer vol of weg is, met het AI-account dat hun eigenaar op deze computer heeft aangemeld. Eerst voor mijn agents: de vragen, routines en lange taken van je agents beginnen hier zodra hij vrij is.",
+    "gadgets": {
+      "title": "Charms",
+      "kind": "Charm · {{model}}",
+      "errors": {
+        "notFound": "Deze Charm bestaat niet meer. Laad de pagina opnieuw.",
+        "offline": "De Charm is niet verbonden. Zet hem aan en controleer zijn wifi.",
+        "screenTimeout": "De Charm heeft zijn scherm niet op tijd gestuurd. Controleer of hij aan staat en probeer het opnieuw.",
+        "codeNotFound": "Deze code is onbekend of verlopen. Begin opnieuw op de Charm.",
+        "noRightHand": "De assistent van deze werkruimte kan nu niet met je praten.",
+        "agentUnavailable": "Deze agent kan niet met je praten via de Charm.",
+        "tooManyInvites": "Je hebt te veel open Charm-uitnodigingen. Gebruik er een, of wacht tot ze verlopen.",
+        "invitedElsewhere": "Deze Charm is door iemand anders uitgenodigd, of voor een andere workspace. Alleen die persoon kan hem accepteren."
+      },
+      "ready": "Verbonden",
+      "offline": "Offline",
+      "busy": "Bijwerken",
+      "version": "Versie {{version}}",
+      "available": "Nieuwe versie: {{version}}",
+      "onlyYou": "Alleen jij",
+      "screen": "Scherm bekijken",
+      "screenTitle": "Scherm van {{name}}",
+      "screenText": "Wat de Charm nu toont. Hij stuurt de afbeelding alleen als je erom vraagt.",
+      "screenAlt": "Het scherm van de Charm",
+      "screenLive": "Live",
+      "screenAgain": "Nieuwe afbeelding",
+      "screenDownload": "PNG downloaden",
+      "screenTimeout": "De Charm heeft zijn scherm niet gestuurd. Hij heeft firmware 0.16.0 of nieuwer nodig: werk hem bij via het menu ⋯.",
+      "screenOffline": "De Charm is offline. Zet hem aan en probeer het opnieuw.",
+      "update": "Bijwerken naar {{version}}",
+      "updateHint": "Je Charm installeert hem nu en start opnieuw. Laat hem aan staan.",
+      "asked": "Naar de Charm gestuurd",
+      "installing": "{{version}} wordt geïnstalleerd · de Charm start vanzelf opnieuw",
+      "busyText": "De Charm is in gesprek: probeer het als het voorbij is",
+      "failed": "Niet bijgewerkt: {{why}}",
+      "offlineHint": "Zet de Charm aan om hem bij te werken",
+      "remove": "Verwijderen",
+      "removeTitle": "{{name}} verwijderen?",
+      "removeText": "Hij stopt meteen met praten met je agenten. Koppel hem opnieuw om hem weer te gebruiken."
+    },
     "helpWorkspace": "Computers helpen als de computer van het team vol of weg is",
     "helpWorkspaceHint": "Elke computer helpt alleen als zijn eigenaar het toestaat. Uit: geen enkele helpt, wat de eigenaar ook koos.",
     "shareInternet": "Agents gebruiken het internet van deze computer",
@@ -18699,7 +18815,20 @@
       "android": "Android-telefoon",
       "androidLine": "Via elke gekoppelde computer",
       "iphone": "iPhone",
-      "iphoneLine": "Via een Mac"
+      "iphoneLine": "Via een Mac",
+      "charms": "Spraakgadgets",
+      "charm": "Agentes Charm",
+      "charmLine": "De spraakgadget: installeer hem in de browser en accepteer hem hier"
+    },
+    "charm": {
+      "title": "Een Charm verbinden",
+      "step1": "Sluit de Charm aan op deze computer met een USB-C-datakabel.",
+      "step2": "Open de installatiepagina. Die zet de firmware, de wifi, het adres van deze server en je uitnodiging op de Charm.",
+      "step2Type": "Gebruik op de installatiepagina van de Charm, bij Verbinden, deze server en deze uitnodiging:",
+      "making": "Je uitnodiging wordt gemaakt",
+      "open": "Installatiepagina openen",
+      "step3": "De Charm vraagt om te verbinden en je hoort het hier, met een geluid. Controleer of de code overeenkomt met het scherm van de Charm en accepteer.",
+      "once": "Uitnodiging {{code}}, voor één Charm, tot {{time}}."
     },
     "computer": {
       "title": "Nog een computer koppelen",
@@ -19123,6 +19252,26 @@
     },
     "titleCloud": "{{name}} reageert sinds {{ago}} niet meer",
     "cloudSub": "We zijn ermee bezig"
+  },
+  "gadgetConnect": {
+    "title": "Deze Charm verbinden?",
+    "lead": "Controleer of de code dezelfde is als op het scherm van de Charm.",
+    "code": "Code",
+    "talksTo": "Hij praat voor jou met {{name}} en de andere agenten met wie je praat, elk in jouw DM met hen.",
+    "model": "Model {{model}} · firmware {{firmware}}",
+    "warning": "Accepteer alleen als de Charm nu bij je is.",
+    "org": "Werkruimte",
+    "confirm": "Accepteren",
+    "deny": "Dat was ik niet",
+    "loading": "Charm zoeken…",
+    "expiredTitle": "Code verlopen",
+    "expired": "Deze code is verlopen. Vraag de Charm om een nieuwe.",
+    "missing": "De code ontbreekt. Scan de QR-code op de Charm.",
+    "doneTitle": "Charm verbonden",
+    "done": "Klaar. De Charm kan nu met {{name}} praten.",
+    "deniedTitle": "Niet verbonden",
+    "denied": "De Charm is niet verbonden. Als hij niet van jou was, heeft niemand toegang gekregen.",
+    "home": "Naar agentes"
   },
   "connect": {
     "title": "Deze computer koppelen?",

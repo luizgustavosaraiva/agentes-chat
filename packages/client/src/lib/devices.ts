@@ -533,7 +533,7 @@ export const sameAudience = (a: DeviceAudience, b: DeviceAudience) =>
 
 // ── The list ────────────────────────────────────────────────────────────────
 
-export type DeviceFilter = "all" | "computers" | "phones";
+export type DeviceFilter = "all" | "computers" | "phones" | "gadgets";
 
 export type DeviceRow =
   | { kind: "computer"; device: ComputerDevice }

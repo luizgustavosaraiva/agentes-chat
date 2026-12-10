@@ -202,6 +202,8 @@ function sourceOf(t: TFunction, n: AppNotification, channelName: (id: string) =>
   else if (n.kind === "proposal_applied") [icon, label] = ["bulb", t("shell.proposals")];
   else if (
     n.kind === "machine_connected" ||
+    n.kind === "gadget_update" ||
+    n.kind === "gadget_pair_request" ||
     n.kind === "computer_ready" ||
     n.kind === "computer_disk_full" ||
     n.kind === "computer_no_chrome" ||

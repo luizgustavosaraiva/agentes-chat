@@ -170,6 +170,23 @@ describe("answering and opening", () => {
     expect(replyTarget(notification({ id: "7", kind: "reaction", source: { channelId: "c" } }))).toBeNull();
   });
 
+  test("Abrir on a Charm's request to connect: the page that compares its code and accepts it", () => {
+    expect(
+      openTarget(
+        notification({
+          id: "c",
+          kind: "gadget_pair_request",
+          source: { label: "Waveshare" },
+          latest: { title: "K7Q·4ZP" },
+        }),
+      ),
+    ).toEqual({ to: "/conectar-charm", search: { code: "K7Q·4ZP" } });
+    expect(openTarget(notification({ id: "d", kind: "gadget_pair_request", source: {} }))).toEqual({
+      to: "/org/$orgId/settings/$section",
+      params: { section: "computers" },
+    });
+  });
+
   test("Abrir: the thread, the message in its channel, the DM, the issue, the topic, Aprovações", () => {
     expect(
       openTarget(notification({ id: "1", kind: "thread_reply", source: { channelId: "c", threadId: "r" } })),

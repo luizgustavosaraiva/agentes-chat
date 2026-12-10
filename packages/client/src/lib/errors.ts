@@ -21,6 +21,24 @@ export const REAUTH_PASSWORD = "reauth.password";
  * takes `untranslatedText`; a guard test (`error-words.test.ts`) fails on a new code that isn't here or on its list.
  */
 const KNOWN = {
+  // A Charm (the voice gadget): gone, off, its screen late, a pairing code that expired, an agent it can't reach.
+  "gadget.not_found": "devices.gadgets.errors.notFound",
+  "gadget.offline": "devices.gadgets.errors.offline",
+  "gadget.screen_timeout": "devices.gadgets.errors.screenTimeout",
+  "gadget.code_not_found": "devices.gadgets.errors.codeNotFound",
+  "gadget.no_right_hand": "devices.gadgets.errors.noRightHand",
+  "gadget.agent_unavailable": "devices.gadgets.errors.agentUnavailable",
+  "gadget.too_many_invites": "devices.gadgets.errors.tooManyInvites",
+  "gadget.invited_elsewhere": "devices.gadgets.errors.invitedElsewhere",
+  // A voice provider's own reason for refusing (Charm voice: the key, its permissions, credit, a paid voice).
+  voice_out_invalid: "voiceSetup.gadget.errors.failed",
+  "voice_out.key_invalid": "voiceSetup.gadget.errors.keyInvalid",
+  "voice_out.key_permissions": "voiceSetup.gadget.errors.keyPermissions",
+  "voice_out.no_credit": "voiceSetup.gadget.errors.noCredit",
+  "voice_out.voice_paid": "voiceSetup.gadget.errors.voicePaid",
+  "voice_out.voice_missing": "voiceSetup.gadget.errors.voiceMissing",
+  "voice_out.busy": "voiceSetup.gadget.errors.busy",
+  "voice_out.blocked": "voiceSetup.gadget.errors.blocked",
   // A saved provider key this server can't open: saved under another AGENTES_SECRET.
   credential_unreadable: "agentPage.activity.errors.credential_unreadable",
   // Moving a plan to another workspace (ADR 0079).

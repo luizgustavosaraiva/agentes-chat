@@ -1,5 +1,5 @@
 import type { ComputerDevice, DeviceJoinRequest, PhoneDevice } from "@agenteschat/client";
-import { useComputerSetup } from "@agenteschat/client";
+import { useComputerSetup, useGadgets } from "@agenteschat/client";
 import { setupView } from "@agenteschat/client/lib/computer";
 import {
   computerLine,
@@ -18,6 +18,7 @@ import {
 import { errorText } from "@agenteschat/client/lib/errors";
 import { computerKind } from "@agenteschat/client/lib/machines";
 import { can } from "@agenteschat/client/lib/permissions";
+import { norm as fold } from "@agenteschat/client/lib/tool-review";
 import {
   Button,
   Card,
@@ -49,6 +50,7 @@ import { useComputerEdition, WorkspaceComputerCard } from "@/components/Workspac
 import { useToast } from "@/lib/toast";
 import { ConnectDialog, type ConnectStart } from "./ConnectDialog";
 import { JoinRequestDialog, RemoveDeviceDialog, RenameDeviceDialog } from "./dialogs";
+import { GadgetRows } from "./GadgetRows";
 import { DevicePortrait, OwnerLine, ownerOf, StatusPill, WhoLine } from "./parts";
 import {
   useDenyRequest,
@@ -87,8 +89,17 @@ export function DevicesSection({ start }: { start?: ConnectStart | null }) {
   const help = useSetDevicesHelp(org.id);
   const toast = useToast();
   const list = devices.data?.devices ?? [];
-  const counts = deviceCounts(list);
-  const rows = deviceRows(list, filter, query);
+  // The person's own voice gadgets sit in the same list, under their own filter.
+  const gadgetList = useGadgets(org.id);
+  const allGadgets = gadgetList.data?.gadgets ?? [];
+  const folded = fold(query.trim());
+  const gadgets =
+    filter === "all" || filter === "gadgets"
+      ? allGadgets.filter((g) => !folded || fold(g.name).includes(folded) || fold(g.model).includes(folded))
+      : [];
+  const counts = { ...deviceCounts(list), gadgets: allGadgets.length };
+  counts.all += allGadgets.length;
+  const rows = filter === "gadgets" ? [] : deviceRows(list, filter, query);
   const fix = (phone: PhoneDevice, host: ComputerDevice | null) =>
     setConnect({ step: phone.platform === "ios" ? "iphone" : "android", hostId: host?.id ?? null });
 
@@ -120,7 +131,10 @@ export function DevicesSection({ start }: { start?: ConnectStart | null }) {
           label={t("devices.filter.label")}
           value={filter}
           onValueChange={setFilter}
-          options={(["all", "computers", "phones"] as const).map((v) => ({
+          options={(allGadgets.length
+            ? (["all", "computers", "phones", "gadgets"] as const)
+            : (["all", "computers", "phones"] as const)
+          ).map((v) => ({
             value: v,
             label: t(`devices.filter.${v}`),
             count: counts[v],
@@ -137,7 +151,7 @@ export function DevicesSection({ start }: { start?: ConnectStart | null }) {
       {devices.isLoading && <LoadingList count={4} trailing />}
       {devices.isError && !devices.data && <ErrorState error={devices.error} onRetry={() => void devices.refetch()} />}
       {devices.isSuccess &&
-        (rows.length > 0 ? (
+        (rows.length > 0 || gadgets.length > 0 ? (
           <List className="dv-list" role="list" aria-label={t("settings.section.devices")}>
             {rows.map((row) => (
               <DeviceRowView
@@ -148,6 +162,7 @@ export function DevicesSection({ start }: { start?: ConnectStart | null }) {
                 onRemove={(target) => setRemoving(target)}
               />
             ))}
+            <GadgetRows gadgets={gadgets} offer={gadgetList.data?.firmware?.version ?? null} />
           </List>
         ) : (
           <EmptyState

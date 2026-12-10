@@ -6051,6 +6051,9 @@
       "catchUpClosedAskerTaskAny": "<b>{{name}}</b>は返信しませんでした。{{who}}がタスクをキャンセルしました",
       "machineConnected": "<b>{{name}}</b>がコンピューター<b>{{label}}</b>を接続しました",
       "machineConnectedAny": "<b>{{name}}</b>がコンピューターを接続しました",
+      "gadgetUpdate": "Charm <b>{{label}}</b> にバージョン <b>{{version}}</b> が利用できます",
+      "gadgetUpdateImportant": "Charm <b>{{label}}</b> の重要なアップデート <b>{{version}}</b>",
+      "gadgetPairRequest": "あなたの Charm <b>{{label}}</b> が接続を求めています。コードは <b>{{code}}</b> です",
       "browserHandoff": "<b>{{name}}</b>がブラウザであなたの手助けを必要としています",
       "secretRequest": "<b>{{name}}</b>があなたにシークレットを求めました",
       "desktopHandoff": "<b>{{name}}</b>がコンピューターであなたの手助けを必要としています",
@@ -6422,7 +6425,8 @@
         "brain": "考えるAI",
         "brainWith": "{{plan}}で考える",
         "browser": "ブラウザ",
-        "effort": "思考レベル: {{level}}"
+        "effort": "思考レベル: {{level}}",
+        "voice": "Charm での声"
       },
       "browser": {
         "off": "Webサイトは閲覧しません",
@@ -6435,7 +6439,8 @@
         "brain": "考えるAIを変更",
         "computer": "作業場所を変更",
         "computer_female": "作業場所を変更",
-        "browser": "ブラウザを変更"
+        "browser": "ブラウザを変更",
+        "voice": "Charm での声を変更"
       },
       "saved": {
         "brain": "{{name}}は{{brain}}で考えるようになりました。",
@@ -12055,7 +12060,78 @@
       "ownerPhone": "Web かデスクトップアプリの 設定 › 音声 で選んでください。それまでは、ボイスメッセージは誰でも再生できる音声として送られ、エージェントには聞こえません。"
     }
   },
+  "agentVoice": {
+    "title": "ガジェットの声",
+    "subtitle": "音声ガジェットでの話し方",
+    "server": "サーバーの声 ({{voice}})",
+    "serverHint": "自分の声がないエージェントすべて",
+    "serverPlain": "サーバーの声",
+    "hear": "聞く",
+    "sample": "こんにちは！{{name}}です。これが私の声です。"
+  },
   "voiceSetup": {
+    "gadget": {
+      "title": "Charm の声",
+      "providerHint": {
+        "gemini": "ポルトガル語を話す 30 の声（Google AI Studio のキーで利用）",
+        "elevenlabs": "アカウントの声（クローンした声も含む）",
+        "openai": "OpenAI、または同じ形式のサーバー（Groq、Edge、Kokoro）"
+      },
+      "url": "サーバーのアドレス",
+      "urlHint": "OpenAI: https://api.openai.com/v1。Groq: https://api.groq.com/openai/v1。または自分の音声サーバー。",
+      "keyKept": "保存済みのキー（末尾 {{hint}}）。そのままにするには空欄のままにしてください。",
+      "keyServer": "サーバーに設定されたキーを使用中です。そのままにするには空欄のままにしてください。",
+      "voice": "声",
+      "voicePick": "声を選ぶ",
+      "voiceSearch": "声を検索",
+      "voiceNone": "その名前の声はありません",
+      "styles": {
+        "bright": "明るい",
+        "upbeat": "陽気",
+        "informative": "説明調",
+        "firm": "きっぱり",
+        "excitable": "はつらつ",
+        "youthful": "若々しい",
+        "breezy": "軽やか",
+        "easygoing": "のんびり",
+        "breathy": "ささやき声",
+        "clear": "はっきり",
+        "smooth": "なめらか",
+        "gravelly": "しゃがれ声",
+        "soft": "やわらか",
+        "even": "落ち着いた",
+        "mature": "大人っぽい",
+        "forward": "率直",
+        "friendly": "親しみやすい",
+        "casual": "気さく",
+        "gentle": "やさしい",
+        "lively": "いきいき",
+        "knowledgeable": "博識",
+        "warm": "あたたかい"
+      },
+      "model": "モデル",
+      "defaultModel": "プロバイダーの既定",
+      "hear": "聞く",
+      "save": "保存",
+      "forget": "削除",
+      "saved": "保存しました。Charm は次の返信からこの声で話します。",
+      "sample": "こんにちは、あなたの Charm ではこんな声で話します。",
+      "inUse": "使用中: {{provider}}、声 {{voice}}",
+      "inUseEnv": "使用中: サーバーの設定（{{provider}}、声 {{voice}}）",
+      "none": "まだ声がありません: Charm は返信をテキストで表示します",
+      "defaultVoice": "既定",
+      "paidOnly": "有料プラン",
+      "errors": {
+        "failed": "この内容では音声プロバイダーが話しませんでした。キー、アドレス、音声を確認してください。",
+        "keyInvalid": "プロバイダーがキーを拒否しました。キー全体がコピーされているか確認するか、新しいキーを作成してください。",
+        "keyPermissions": "キーの権限が足りません。ElevenLabs で Text to Speech と、Voices と Models の読み取り権限を持つキーを作成してください。",
+        "noCredit": "音声プロバイダーのアカウントのクレジットがなくなりました。毎月の更新を待つか、プランを変更してください。",
+        "voicePaid": "この音声はプロバイダーの有料プランでのみ使えます。別の音声を選ぶか、プランを変更してください。",
+        "voiceMissing": "この音声はプロバイダーにもう存在しません。別の音声を選んでください。",
+        "busy": "音声プロバイダーが混み合っています。数秒後にもう一度お試しください。",
+        "blocked": "プロバイダーが通常と異なるアクティビティのため無料アカウントをブロックしました。サーバーからの呼び出しでよく起こります。有料プランで解決します。"
+      }
+    },
     "title": "音声をテキストにするサービス",
     "switch": {
       "title": "ボイスメッセージ",
@@ -17662,7 +17738,8 @@
       "label": "表示",
       "all": "すべて",
       "computers": "コンピューター",
-      "phones": "スマートフォン"
+      "phones": "スマートフォン",
+      "gadgets": "Charms"
     },
     "how": "デバイスのしくみ",
     "back": "デバイス",
@@ -17743,6 +17820,45 @@
     },
     "helpUseHint": "予備としてだけ: チームのコンピューターが満杯または不在のとき、あなたのエージェントがここに来ます。自分のエージェントを優先: エージェントの依頼、ルーティン、長い作業は、このコンピューターが空いていればいつでもここで始まります。人への返信は、チームのコンピューターが満杯または不在のときだけです。どちらもこのコンピューターでサインインしている AI アカウントを使います。",
     "helpUseTeamHint": "予備としてだけ: だれのエージェントでも、自分のコンピューターが満杯または不在のときにここに来ます。そのオーナーがこのコンピューターでサインインしている AI アカウントを使います。自分のエージェントを優先: あなたのエージェントの依頼、ルーティン、長い作業は、このコンピューターが空いていればいつでもここで始まります。",
+    "gadgets": {
+      "title": "Charms",
+      "kind": "Charm · {{model}}",
+      "errors": {
+        "notFound": "この Charm はもう存在しません。ページを再読み込みしてください。",
+        "offline": "Charm が接続されていません。電源を入れて Wi-Fi を確認してください。",
+        "screenTimeout": "Charm が時間内に画面を送りませんでした。電源が入っているか確認して、もう一度お試しください。",
+        "codeNotFound": "このコードは存在しないか、期限切れです。Charm で最初からやり直してください。",
+        "noRightHand": "このワークスペースのアシスタントは今あなたと話せません。",
+        "agentUnavailable": "このエージェントは Charm からあなたと話せません。",
+        "tooManyInvites": "開いている Charm の招待が多すぎます。どれかを使うか、期限切れを待ってください。",
+        "invitedElsewhere": "この Charm は別の人、または別のワークスペースに招待されています。その人だけが承認できます。"
+      },
+      "ready": "接続中",
+      "offline": "オフライン",
+      "busy": "更新中",
+      "version": "バージョン {{version}}",
+      "available": "新しいバージョン: {{version}}",
+      "onlyYou": "自分だけ",
+      "screen": "画面を見る",
+      "screenTitle": "{{name}} の画面",
+      "screenText": "Charm がいま表示しているもの。画像はあなたが求めたときだけ送られます。",
+      "screenAlt": "Charm の画面",
+      "screenLive": "ライブ",
+      "screenAgain": "新しい画像",
+      "screenDownload": "PNG をダウンロード",
+      "screenTimeout": "Charm から画面が届きませんでした。ファームウェア 0.16.0 以降が必要です: ⋯ メニューから更新してください。",
+      "screenOffline": "Charm がオフラインです。電源を入れてもう一度お試しください。",
+      "update": "{{version}} に更新",
+      "updateHint": "Charm がいまインストールして再起動します。電源を入れたままにしてください。",
+      "asked": "Charm に送信しました",
+      "installing": "{{version}} をインストール中 · Charm は自動で再起動します",
+      "busyText": "Charm は会話中です: 終わってからお試しください",
+      "failed": "更新されませんでした: {{why}}",
+      "offlineHint": "更新するには Charm の電源を入れてください",
+      "remove": "削除",
+      "removeTitle": "{{name}} を削除しますか？",
+      "removeText": "すぐにエージェントと話さなくなります。また使うには、もう一度ペアリングしてください。"
+    },
     "helpWorkspace": "チームのコンピューターが満杯または不在のとき、ほかのコンピューターが手伝う",
     "helpWorkspaceHint": "各コンピューターはオーナーが許可した場合だけ手伝います。オフ：オーナーの選択に関係なく、どれも手伝いません。",
     "shareInternet": "エージェントがこのコンピューターのインターネットを使う",
@@ -17975,7 +18091,20 @@
       "android": "Androidスマートフォン",
       "androidLine": "接続済みのどのコンピューターからでも",
       "iphone": "iPhone",
-      "iphoneLine": "Mac経由"
+      "iphoneLine": "Mac経由",
+      "charms": "音声ガジェット",
+      "charm": "Agentes Charm",
+      "charmLine": "音声ガジェット。ブラウザでインストールして、ここで承認します"
+    },
+    "charm": {
+      "title": "Charm を接続",
+      "step1": "USB-C データケーブルで Charm をこのコンピューターにつなぎます。",
+      "step2": "インストールページを開きます。ファームウェア、Wi-Fi、このサーバーのアドレス、あなたの招待を Charm に書き込みます。",
+      "step2Type": "Charm のインストールページの「接続」で、このサーバーとこの招待を使います:",
+      "making": "招待を作成中",
+      "open": "インストールページを開く",
+      "step3": "Charm が接続を求めると、ここに音でお知らせします。コードが Charm の画面と同じか確かめて承認してください。",
+      "once": "招待 {{code}}、Charm 1 台用、{{time}} まで。"
     },
     "computer": {
       "title": "ほかのコンピューターを接続",
@@ -18390,6 +18519,26 @@
     },
     "titleCloud": "{{name}}が{{ago}}から応答していません",
     "cloudSub": "対応中です"
+  },
+  "gadgetConnect": {
+    "title": "この Charm を接続しますか？",
+    "lead": "コードが Charm の画面に表示されているものと同じか確認してください。",
+    "code": "コード",
+    "talksTo": "あなたの代わりに {{name}} や、あなたが話す他のエージェントと、それぞれのあなたとの DM で話します。",
+    "model": "モデル {{model}} · ファームウェア {{firmware}}",
+    "warning": "Charm がいま手元にある場合だけ承認してください。",
+    "org": "ワークスペース",
+    "confirm": "承認",
+    "deny": "自分ではありません",
+    "loading": "Charm を探しています…",
+    "expiredTitle": "コードの期限切れ",
+    "expired": "このコードは期限切れです。Charm で新しいコードを表示してください。",
+    "missing": "コードがありません。Charm の QR コードを読み取ってください。",
+    "doneTitle": "Charm を接続しました",
+    "done": "完了です。Charm は {{name}} と話せるようになりました。",
+    "deniedTitle": "接続されませんでした",
+    "denied": "Charm は接続されませんでした。あなたのものでなければ、誰もアクセスしていません。",
+    "home": "agentes へ"
   },
   "connect": {
     "title": "このコンピューターを接続しますか？",

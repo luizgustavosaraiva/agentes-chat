@@ -15,6 +15,7 @@ const meta = {
         "components/devices/DevicePage.tsx",
         "components/devices/ConnectDialog.tsx",
         "components/devices/ConnectPhone.tsx",
+        "components/devices/ConnectCharm.tsx",
         "components/devices/PhoneLive.tsx",
         "components/devices/WhoCanUse.tsx",
         "components/devices/flow.tsx",
@@ -97,6 +98,14 @@ export const ConnectComputer: StoryObj = withDevices(devices, async () => {
   await waitFor(() => expect(page().queryByRole("button", { name: /^Another computer/ })).toBeNull(), {
     timeout: 5000,
   });
+});
+
+/** Connect a Charm: an invitation made at once, and the install page that writes it in with this server. */
+export const ConnectCharm: StoryObj = withDevices(devices, async () => {
+  await press("Connect a device");
+  await press(/^Agentes Charm/);
+  await dialogOpen("Connect a Charm");
+  await page().findByRole("link", { name: "Open the install page" }, { timeout: 5000 });
 });
 
 /** A Mac's page: its specs, toolchains, who can use it and its phones. */

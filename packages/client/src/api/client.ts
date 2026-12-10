@@ -98,6 +98,7 @@ import type {
   AgentStatus,
   AgentStyle,
   AgentUsage,
+  AgentVoices,
   AiAccounts,
   AiStatus,
   ApiRule,
@@ -196,6 +197,10 @@ import type {
   FirstDeliveryRow,
   ForeignMailbox,
   FormerAgent,
+  Gadget,
+  GadgetFirmwareOffer,
+  GadgetInvite,
+  GadgetPairRequest,
   GifKey,
   GifPage,
   GifQuery,
@@ -420,6 +425,9 @@ import type {
   UnreadTask,
   UsageQueue,
   UsageReport,
+  VoiceOutInput,
+  VoiceOutOptions,
+  VoiceOutView,
   WaitingList,
   WebhookProvider,
   WebhookSetup,
@@ -502,6 +510,19 @@ export interface ApiClient {
     /** Tried with the provider first: `speech_key_invalid` (422) when it refuses. */
     saveSpeechKey(input: SpeechKeyInput): Promise<SpeechKey>;
     removeSpeechKey(): Promise<SpeechKey>;
+    /** The voice of voice gadgets: `null` unless I am the installation's owner on a self-hosted server. */
+    voiceOut(): Promise<VoiceOutView | null>;
+    /** Tried with the provider first: `voice_out_invalid` (422) when it doesn't speak. */
+    saveVoiceOut(input: VoiceOutInput): Promise<VoiceOutView>;
+    removeVoiceOut(): Promise<VoiceOutView>;
+    /** The models and voices a provider offers with this key (the saved one, or the server's, when none is typed). */
+    voiceOutOptions(input: Pick<VoiceOutInput, "provider" | "url" | "apiKey">): Promise<VoiceOutOptions>;
+    /** A sentence in a voice (null: the one in use), as a WAV. */
+    voiceOutSample(choice: VoiceOutInput | null, text: string): Promise<Blob>;
+    /** The voices an agent can speak in on voice gadgets: `null` where gadgets have no voice. Anyone signed in. */
+    agentVoices(): Promise<AgentVoices | null>;
+    /** A sentence in one of those voices, as a WAV. */
+    agentVoiceSample(voice: string, text: string): Promise<Blob>;
     /** The speech model on this server's computer: `null` unless I am its owner on a self-hosted server. */
     speechLocal(): Promise<LocalSpeech | null>;
     /** Starts (or goes on with) its download; answers at once. */
@@ -1505,6 +1526,20 @@ export interface ApiClient {
     repairIphone(orgId: string, phoneId: string): Promise<IphoneRepairView>;
   };
   /** Connected computers (ADR 0025): machines running `agentes-runner`. */
+  /** Voice gadgets paired to the signed-in person. */
+  gadgets: {
+    list(orgId: string): Promise<{ gadgets: Gadget[]; firmware: GadgetFirmwareOffer }>;
+    pairRequest(userCode: string): Promise<GadgetPairRequest>;
+    /** An invitation for my Charm: the install page writes it in, and I'm notified to accept, without a QR code. */
+    invite(orgId: string): Promise<GadgetInvite>;
+    confirm(orgId: string, userCode: string): Promise<Gadget>;
+    deny(userCode: string): Promise<void>;
+    remove(orgId: string, gadgetId: string): Promise<void>;
+    /** Installs the offered firmware now: the person's confirmation, the gadget does not ask again. */
+    update(orgId: string, gadgetId: string): Promise<void>;
+    /** What the gadget's screen shows now, as a PNG: asked of the gadget, which sends it only then. */
+    screen(orgId: string, gadgetId: string): Promise<Blob>;
+  };
   machines: {
     list(orgId: string): Promise<Machine[]>;
     rename(orgId: string, machineId: string, name: string): Promise<{ id: string; name: string }>;

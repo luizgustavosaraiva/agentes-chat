@@ -164,6 +164,9 @@ export function SystemFace({ n, className = "nt-av24" }: { n: AppNotification; c
 }
 
 type WhatKey =
+  | "gadgetUpdate"
+  | "gadgetUpdateImportant"
+  | "gadgetPairRequest"
   | "mention"
   | "mentionIn"
   | "mentionComment"
@@ -374,6 +377,13 @@ export function Headline({
       return n.source.label
         ? k("machineConnected", { name, label: n.source.label })
         : k("machineConnectedAny", { name });
+    case "gadget_update":
+      return k(n.latest.reason === "important" ? "gadgetUpdateImportant" : "gadgetUpdate", {
+        version: n.latest.title ?? "",
+        label: n.source.label ?? "Charm",
+      });
+    case "gadget_pair_request":
+      return k("gadgetPairRequest", { label: n.source.label ?? "Charm", code: n.latest.title ?? "" });
     case "browser_handoff":
       return k(n.source.screen === "desktop" ? "desktopHandoff" : "browserHandoff", { name });
     case "secret_request":

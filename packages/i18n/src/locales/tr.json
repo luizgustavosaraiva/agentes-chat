@@ -6278,6 +6278,9 @@
       "catchUpClosedAskerTaskAny": "<b>{{name}}</b> yanıt vermedi: {{who}} görevi iptal etti",
       "machineConnected": "<b>{{name}}</b>, <b>{{label}}</b> bilgisayarını bağladı",
       "machineConnectedAny": "<b>{{name}}</b> bir bilgisayar bağladı",
+      "gadgetUpdate": "Charm'ın <b>{{label}}</b> için <b>{{version}}</b> sürümü hazır",
+      "gadgetUpdateImportant": "Charm'ın <b>{{label}}</b> için önemli güncelleme <b>{{version}}</b>",
+      "gadgetPairRequest": "Charm'ınız <b>{{label}}</b>, <b>{{code}}</b> koduyla bağlanmak istiyor",
       "browserHandoff": "<b>{{name}}</b> tarayıcıda size ihtiyaç duyuyor",
       "secretRequest": "<b>{{name}}</b> sizden bir gizli bilgi istedi",
       "desktopHandoff": "<b>{{name}}</b> bilgisayarda size ihtiyaç duyuyor",
@@ -6664,7 +6667,8 @@
         "brain": "Düşündüğü yapay zeka",
         "brainWith": "{{plan}} ile düşünür",
         "browser": "Tarayıcı",
-        "effort": "{{level}} çaba"
+        "effort": "{{level}} çaba",
+        "voice": "Charm'lardaki ses"
       },
       "browser": {
         "off": "web sitelerinde gezinmez",
@@ -6677,7 +6681,8 @@
         "brain": "Düşünen yapay zekayı değiştir",
         "computer": "Çalıştığı yeri değiştir",
         "computer_female": "Çalıştığı yeri değiştir",
-        "browser": "Tarayıcıyı değiştir"
+        "browser": "Tarayıcıyı değiştir",
+        "voice": "Charm'lardaki sesi değiştir"
       },
       "saved": {
         "brain": "{{name}} artık {{brain}} ile düşünüyor.",
@@ -12490,7 +12495,78 @@
       "ownerPhone": "Bunu web'de ya da masaüstü uygulamasında Ayarlar › Ses bölümünden seçin. O zamana kadar sesli mesajlar herkesin dinleyebileceği ses olarak gider ve ajanlar onları duyamaz."
     }
   },
+  "agentVoice": {
+    "title": "Cihazdaki ses",
+    "subtitle": "Sesli cihazlarda nasıl konuştuğu",
+    "server": "Sunucunun sesi ({{voice}})",
+    "serverHint": "Kendi sesi olmayan her ajan için",
+    "serverPlain": "Sunucunun sesi",
+    "hear": "Dinle",
+    "sample": "Merhaba! Ben {{name}}, bu da benim sesim."
+  },
   "voiceSetup": {
+    "gadget": {
+      "title": "Charm'ların sesi",
+      "providerHint": {
+        "gemini": "Portekizce konuşan 30 ses, bir Google AI Studio anahtarıyla",
+        "elevenlabs": "Hesabındaki sesler, klonlananlar dahil",
+        "openai": "OpenAI veya aynı biçimde bir sunucu (Groq, Edge, Kokoro)"
+      },
+      "url": "Sunucu adresi",
+      "urlHint": "OpenAI: https://api.openai.com/v1. Groq: https://api.groq.com/openai/v1. Ya da kendi ses sunucun.",
+      "keyKept": "Kaydedilen anahtar {{hint}} ile bitiyor. Korumak için boş bırak.",
+      "keyServer": "Sunucuda ayarlanan anahtar kullanılıyor. Korumak için boş bırak.",
+      "voice": "Ses",
+      "voicePick": "Bir ses seç",
+      "voiceSearch": "Ses ara",
+      "voiceNone": "Bu adda bir ses yok",
+      "styles": {
+        "bright": "Parlak",
+        "upbeat": "Neşeli",
+        "informative": "Bilgilendirici",
+        "firm": "Kararlı",
+        "excitable": "Heyecanlı",
+        "youthful": "Genç",
+        "breezy": "Ferah",
+        "easygoing": "Rahat",
+        "breathy": "Fısıltılı",
+        "clear": "Net",
+        "smooth": "Pürüzsüz",
+        "gravelly": "Boğuk",
+        "soft": "Yumuşak",
+        "even": "Dengeli",
+        "mature": "Olgun",
+        "forward": "Doğrudan",
+        "friendly": "Cana yakın",
+        "casual": "Gündelik",
+        "gentle": "Nazik",
+        "lively": "Canlı",
+        "knowledgeable": "Bilgili",
+        "warm": "Sıcak"
+      },
+      "model": "Model",
+      "defaultModel": "Sağlayıcının varsayılanı",
+      "hear": "Dinle",
+      "save": "Kaydet",
+      "forget": "Unut",
+      "saved": "Kaydedildi. Charm'lar bir sonraki yanıttan itibaren bu sesle konuşur.",
+      "sample": "Merhaba, Charm'ında sesim böyle olacak.",
+      "inUse": "Kullanımda: {{provider}}, ses {{voice}}",
+      "inUseEnv": "Kullanımda: sunucunun ayarı ({{provider}}, ses {{voice}})",
+      "none": "Henüz ses yok: Charm'lar yanıtları metin olarak gösterir",
+      "defaultVoice": "varsayılan",
+      "paidOnly": "Ücretli plan",
+      "errors": {
+        "failed": "Ses sağlayıcısı bu bilgilerle konuşmadı. Anahtarı, adresi ve sesi kontrol edin.",
+        "keyInvalid": "Sağlayıcı anahtarı reddetti. Anahtarın eksiksiz kopyalandığını kontrol edin veya yeni bir tane oluşturun.",
+        "keyPermissions": "Anahtarın bazı izinleri eksik. ElevenLabs'te Text to Speech ile Voices ve Models okuma izni olan bir anahtar oluşturun.",
+        "noCredit": "Ses sağlayıcısındaki hesabın kredisi bitti. Aylık yenilemeyi bekleyin veya planı değiştirin.",
+        "voicePaid": "Bu ses yalnızca sağlayıcının ücretli planında çalışır. Başka bir ses seçin veya planı değiştirin.",
+        "voiceMissing": "Bu ses artık sağlayıcıda yok. Başka bir tane seçin.",
+        "busy": "Ses sağlayıcısı şu anda meşgul. Birkaç saniye sonra yeniden deneyin.",
+        "blocked": "Sağlayıcı, olağan dışı etkinlik nedeniyle ücretsiz hesabı engelledi. Bu, sunuculardan yapılan çağrılarda sık olur. Ücretli bir plan sorunu çözer."
+      }
+    },
     "title": "Sesi metne dönüştüren",
     "switch": {
       "title": "Sesli mesajlar",
@@ -18235,7 +18311,8 @@
       "label": "Göster",
       "all": "Tümü",
       "computers": "Bilgisayarlar",
-      "phones": "Telefonlar"
+      "phones": "Telefonlar",
+      "gadgets": "Charm'lar"
     },
     "how": "Cihazlar nasıl çalışır",
     "back": "Cihazlar",
@@ -18319,6 +18396,45 @@
     },
     "helpUseHint": "Yalnızca yedek olarak: ekibin bilgisayarı dolu ya da uzaktayken ajanlarınız buraya gelir. Önce ajanlarım için: ajanlarınızın istekleri, rutinleri ve uzun işleri bu bilgisayar boş olduğunda hep burada başlar, kişilere yanıtlar ise yalnızca ekibin bilgisayarı dolu ya da uzaktayken. İkisi de bu bilgisayarda oturum açmış yapay zekâ hesaplarını kullanır.",
     "helpUseTeamHint": "Yalnızca yedek olarak: herkesin ajanları kendi bilgisayarı dolu ya da uzaktayken buraya gelir ve sahibinin bu bilgisayarda oturum açtığı yapay zekâ hesabını kullanır. Önce ajanlarım için: ajanlarınızın istekleri, rutinleri ve uzun işleri bu bilgisayar boş olduğunda hep burada başlar.",
+    "gadgets": {
+      "title": "Charm'lar",
+      "kind": "Charm · {{model}}",
+      "errors": {
+        "notFound": "Bu Charm artık yok. Sayfayı yenileyin.",
+        "offline": "Charm bağlı değil. Açın ve Wi-Fi bağlantısını kontrol edin.",
+        "screenTimeout": "Charm ekranını zamanında göndermedi. Açık olduğunu kontrol edip yeniden deneyin.",
+        "codeNotFound": "Bu kod bilinmiyor veya süresi doldu. Charm'da baştan başlayın.",
+        "noRightHand": "Bu çalışma alanının asistanı şu anda sizinle konuşamıyor.",
+        "agentUnavailable": "Bu ajan Charm üzerinden sizinle konuşamıyor.",
+        "tooManyInvites": "Çok fazla açık Charm davetiniz var. Birini kullanın ya da süresinin dolmasını bekleyin.",
+        "invitedElsewhere": "Bu Charm başka biri tarafından ya da başka bir çalışma alanı için davet edildi. Yalnızca o kişi kabul edebilir."
+      },
+      "ready": "Bağlı",
+      "offline": "Çevrimdışı",
+      "busy": "Güncelleniyor",
+      "version": "Sürüm {{version}}",
+      "available": "Yeni sürüm: {{version}}",
+      "onlyYou": "Yalnızca sen",
+      "screen": "Ekranı gör",
+      "screenTitle": "{{name}} ekranı",
+      "screenText": "Charm'ın şu an gösterdiği. Görüntüyü yalnızca sen istediğinde gönderir.",
+      "screenAlt": "Charm'ın ekranı",
+      "screenLive": "Canlı",
+      "screenAgain": "Yeni görüntü",
+      "screenDownload": "PNG indir",
+      "screenTimeout": "Charm ekranını göndermedi. 0.16.0 veya daha yeni bir yazılım gerekiyor: ⋯ menüsünden güncelle.",
+      "screenOffline": "Charm çevrimdışı. Aç ve yeniden dene.",
+      "update": "{{version}} sürümüne güncelle",
+      "updateHint": "Charm'ın şimdi kurar ve yeniden başlar. Açık bırak.",
+      "asked": "Charm'a gönderildi",
+      "installing": "{{version}} kuruluyor · Charm kendiliğinden yeniden başlar",
+      "busyText": "Charm bir sohbette: bitince dene",
+      "failed": "Güncellenmedi: {{why}}",
+      "offlineHint": "Güncellemek için Charm'ı aç",
+      "remove": "Kaldır",
+      "removeTitle": "{{name}} kaldırılsın mı?",
+      "removeText": "Ajanlarınla konuşmayı hemen bırakır. Yeniden kullanmak için yeniden eşleştir."
+    },
     "helpWorkspace": "Ekibin bilgisayarı dolu ya da uzaktayken bilgisayarlar yardım eder",
     "helpWorkspaceHint": "Her bilgisayar yalnızca sahibi izin verirse yardım eder. Kapalı: sahibi ne seçerse seçsin hiçbiri yardım etmez.",
     "shareInternet": "Ajanlar bu bilgisayarın internetini kullanır",
@@ -18554,7 +18670,20 @@
       "android": "Android telefon",
       "androidLine": "Bağlı herhangi bir bilgisayar üzerinden",
       "iphone": "iPhone",
-      "iphoneLine": "Bir Mac üzerinden"
+      "iphoneLine": "Bir Mac üzerinden",
+      "charms": "Sesli cihazlar",
+      "charm": "Agentes Charm",
+      "charmLine": "Sesli cihaz: tarayıcıdan kurun ve burada kabul edin"
+    },
+    "charm": {
+      "title": "Charm bağla",
+      "step1": "Charm'ı bu bilgisayara bir USB-C veri kablosuyla takın.",
+      "step2": "Kurulum sayfasını açın. Charm'a yazılımı, Wi-Fi'yi, bu sunucunun adresini ve davetinizi yazar.",
+      "step2Type": "Charm'ın kurulum sayfasında, Bağlan bölümünde bu sunucuyu ve bu daveti kullanın:",
+      "making": "Davetiniz hazırlanıyor",
+      "open": "Kurulum sayfasını aç",
+      "step3": "Charm bağlanmak istediğinde burada sesle duyarsınız. Kodun Charm'ın ekranındakiyle aynı olduğunu kontrol edip kabul edin.",
+      "once": "Davet {{code}}, bir Charm için, {{time}} saatine kadar."
     },
     "computer": {
       "title": "Başka bir bilgisayar bağlayın",
@@ -18978,6 +19107,26 @@
     },
     "titleCloud": "{{name}} {{ago}} yanıt vermeyi bıraktı",
     "cloudSub": "İlgileniyoruz"
+  },
+  "gadgetConnect": {
+    "title": "Bu Charm bağlansın mı?",
+    "lead": "Kodun Charm'ın ekranındakiyle aynı olduğunu kontrol et.",
+    "code": "Kod",
+    "talksTo": "Senin yerine {{name}} ve konuştuğun diğer ajanlarla, her biriyle olan DM'inde konuşacak.",
+    "model": "Model {{model}} · yazılım {{firmware}}",
+    "warning": "Yalnızca Charm şu an yanındaysa kabul et.",
+    "org": "Çalışma alanı",
+    "confirm": "Kabul et",
+    "deny": "Ben değildim",
+    "loading": "Charm aranıyor…",
+    "expiredTitle": "Kodun süresi doldu",
+    "expired": "Bu kodun süresi doldu. Charm'dan yenisini iste.",
+    "missing": "Kod eksik. Charm'daki QR kodunu tara.",
+    "doneTitle": "Charm bağlandı",
+    "done": "Tamam. Charm artık {{name}} ile konuşabilir.",
+    "deniedTitle": "Bağlanmadı",
+    "denied": "Charm bağlanmadı. Senin değilse kimse erişim kazanmadı.",
+    "home": "agentes'e git"
   },
   "connect": {
     "title": "Bu bilgisayar bağlansın mı?",

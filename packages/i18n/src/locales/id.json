@@ -6072,6 +6072,9 @@
       "catchUpClosedAskerTaskAny": "<b>{{name}}</b> tidak menjawab: {{who}} membatalkan tugasnya",
       "machineConnected": "<b>{{name}}</b> menghubungkan komputer <b>{{label}}</b>",
       "machineConnectedAny": "<b>{{name}}</b> menghubungkan komputer",
+      "gadgetUpdate": "Versi <b>{{version}}</b> tersedia untuk Charm <b>{{label}}</b> kamu",
+      "gadgetUpdateImportant": "Pembaruan penting <b>{{version}}</b> untuk Charm <b>{{label}}</b> kamu",
+      "gadgetPairRequest": "Charm kamu <b>{{label}}</b> minta terhubung, dengan kode <b>{{code}}</b>",
       "browserHandoff": "<b>{{name}}</b> butuh kamu di browser",
       "secretRequest": "<b>{{name}}</b> meminta rahasia darimu",
       "desktopHandoff": "<b>{{name}}</b> butuh kamu di komputer",
@@ -6444,7 +6447,8 @@
         "brain": "Berpikir dengan",
         "brainWith": "Berpikir dengan {{plan}}",
         "browser": "Browser",
-        "effort": "Upaya {{level}}"
+        "effort": "Upaya {{level}}",
+        "voice": "Suara di Charm"
       },
       "browser": {
         "off": "tidak menjelajah situs web",
@@ -6457,7 +6461,8 @@
         "brain": "Ganti siapa yang berpikir",
         "computer": "Ganti tempatnya bekerja",
         "computer_female": "Ganti tempatnya bekerja",
-        "browser": "Ganti browser"
+        "browser": "Ganti browser",
+        "voice": "Ubah suara di Charm"
       },
       "saved": {
         "brain": "{{name}} sekarang berpikir dengan {{brain}}.",
@@ -12113,7 +12118,78 @@
       "ownerPhone": "Pilih di Pengaturan › Suara di web atau di aplikasi desktop. Sampai saat itu, pesan suara terkirim sebagai audio yang bisa diputar semua orang, dan agen tidak bisa mendengarnya."
     }
   },
+  "agentVoice": {
+    "title": "Suara di Charm",
+    "subtitle": "Cara bicaranya di Charm suara",
+    "server": "Suara server ({{voice}})",
+    "serverHint": "Untuk setiap agen tanpa suara sendiri",
+    "serverPlain": "Suara server",
+    "hear": "Dengarkan",
+    "sample": "Halo! Aku {{name}}, dan ini suaraku."
+  },
   "voiceSetup": {
+    "gadget": {
+      "title": "Suara Charm",
+      "providerHint": {
+        "gemini": "30 suara yang berbahasa Portugis, dengan kunci Google AI Studio",
+        "elevenlabs": "Suara-suara di akunmu, termasuk yang dikloning",
+        "openai": "OpenAI, atau server dengan format yang sama (Groq, Edge, Kokoro)"
+      },
+      "url": "Alamat server",
+      "urlHint": "OpenAI: https://api.openai.com/v1. Groq: https://api.groq.com/openai/v1. Atau server suara milikmu sendiri.",
+      "keyKept": "Kunci tersimpan berakhiran {{hint}}. Biarkan kosong untuk mempertahankannya.",
+      "keyServer": "Memakai kunci yang diatur di server. Biarkan kosong untuk mempertahankannya.",
+      "voice": "Suara",
+      "voicePick": "Pilih suara",
+      "voiceSearch": "Cari suara",
+      "voiceNone": "Tidak ada suara dengan nama itu",
+      "styles": {
+        "bright": "Cerah",
+        "upbeat": "Riang",
+        "informative": "Informatif",
+        "firm": "Tegas",
+        "excitable": "Bersemangat",
+        "youthful": "Muda",
+        "breezy": "Ringan",
+        "easygoing": "Santai",
+        "breathy": "Berdesah",
+        "clear": "Jernih",
+        "smooth": "Halus",
+        "gravelly": "Serak",
+        "soft": "Lembut",
+        "even": "Seimbang",
+        "mature": "Dewasa",
+        "forward": "Lugas",
+        "friendly": "Ramah",
+        "casual": "Kasual",
+        "gentle": "Lemah lembut",
+        "lively": "Hidup",
+        "knowledgeable": "Berwawasan",
+        "warm": "Hangat"
+      },
+      "model": "Model",
+      "defaultModel": "Bawaan penyedia",
+      "hear": "Dengar",
+      "save": "Simpan",
+      "forget": "Lupakan",
+      "saved": "Tersimpan. Charm berbicara dengan suara ini mulai balasan berikutnya.",
+      "sample": "Hai, beginilah suaraku di Charm-mu.",
+      "inUse": "Dipakai: {{provider}}, suara {{voice}}",
+      "inUseEnv": "Dipakai: pengaturan server ({{provider}}, suara {{voice}})",
+      "none": "Belum ada suara: Charm menampilkan balasan sebagai teks",
+      "defaultVoice": "bawaan",
+      "paidOnly": "Paket berbayar",
+      "errors": {
+        "failed": "Penyedia suara tidak berbicara dengan data ini. Periksa kunci, alamat, dan suaranya.",
+        "keyInvalid": "Penyedia menolak kunci. Pastikan kunci tersalin utuh, atau buat yang baru.",
+        "keyPermissions": "Kunci kurang izin. Di ElevenLabs, buat kunci dengan Text to Speech serta akses baca ke Voices dan Models.",
+        "noCredit": "Kredit akun penyedia suara sudah habis. Tunggu pembaruan bulanan atau ganti paket.",
+        "voicePaid": "Suara ini hanya bisa dipakai di paket berbayar penyedia. Pilih suara lain atau ganti paket.",
+        "voiceMissing": "Suara ini sudah tidak ada di penyedia. Pilih yang lain.",
+        "busy": "Penyedia suara sedang sibuk. Coba lagi beberapa detik lagi.",
+        "blocked": "Penyedia memblokir akun gratis karena aktivitas tidak biasa, yang sering terjadi pada panggilan dari server. Paket berbayar menyelesaikannya."
+      }
+    },
     "title": "Yang mengubah suara menjadi teks",
     "switch": {
       "title": "Pesan suara",
@@ -17722,7 +17798,8 @@
       "label": "Tampilkan",
       "all": "Semua",
       "computers": "Komputer",
-      "phones": "Ponsel"
+      "phones": "Ponsel",
+      "gadgets": "Charm"
     },
     "how": "Cara kerja perangkat",
     "back": "Perangkat",
@@ -17803,6 +17880,45 @@
     },
     "helpUseHint": "Hanya sebagai cadangan: agenmu datang ke sini saat komputer tim penuh atau tidak ada. Utamakan untuk agen saya: permintaan, rutinitas, dan pekerjaan panjang mereka dimulai di sini setiap kali komputer ini kosong, dan balasan untuk orang hanya saat komputer tim penuh atau tidak ada. Keduanya memakai akun AI yang login di komputer ini.",
     "helpUseTeamHint": "Hanya sebagai cadangan: agen siapa pun datang ke sini saat komputernya penuh atau tidak ada, memakai akun AI yang login oleh pemiliknya di komputer ini. Utamakan untuk agen saya: permintaan, rutinitas, dan pekerjaan panjang agenmu dimulai di sini setiap kali komputer ini kosong.",
+    "gadgets": {
+      "title": "Charm",
+      "kind": "Charm · {{model}}",
+      "errors": {
+        "notFound": "Charm ini sudah tidak ada. Muat ulang halaman.",
+        "offline": "Charm tidak terhubung. Nyalakan dan periksa Wi-Fi-nya.",
+        "screenTimeout": "Charm tidak mengirim layarnya tepat waktu. Pastikan menyala lalu coba lagi.",
+        "codeNotFound": "Kode ini tidak dikenal atau sudah kedaluwarsa. Mulai lagi di Charm.",
+        "noRightHand": "Asisten ruang kerja ini tidak bisa berbicara denganmu sekarang.",
+        "agentUnavailable": "Agen ini tidak bisa berbicara denganmu dari Charm.",
+        "tooManyInvites": "Kamu punya terlalu banyak undangan Charm yang terbuka. Pakai satu, atau tunggu sampai kedaluwarsa.",
+        "invitedElsewhere": "Charm ini diundang oleh orang lain, atau untuk workspace lain. Hanya orang itu yang bisa menerimanya."
+      },
+      "ready": "Terhubung",
+      "offline": "Offline",
+      "busy": "Memperbarui",
+      "version": "Versi {{version}}",
+      "available": "Versi baru: {{version}}",
+      "onlyYou": "Hanya kamu",
+      "screen": "Lihat layar",
+      "screenTitle": "Layar {{name}}",
+      "screenText": "Yang ditampilkan Charm sekarang. Gambar hanya dikirim saat kamu memintanya.",
+      "screenAlt": "Layar Charm",
+      "screenLive": "Langsung",
+      "screenAgain": "Gambar baru",
+      "screenDownload": "Unduh PNG",
+      "screenTimeout": "Charm tidak mengirim layarnya. Perlu firmware 0.16.0 atau yang lebih baru: perbarui dari menu ⋯.",
+      "screenOffline": "Charm sedang offline. Nyalakan lalu coba lagi.",
+      "update": "Perbarui ke {{version}}",
+      "updateHint": "Charm-mu memasangnya sekarang lalu memulai ulang. Biarkan tetap menyala.",
+      "asked": "Dikirim ke Charm",
+      "installing": "Memasang {{version}} · Charm memulai ulang sendiri",
+      "busyText": "Charm sedang dalam percakapan: coba setelah selesai",
+      "failed": "Tidak diperbarui: {{why}}",
+      "offlineHint": "Nyalakan Charm untuk memperbaruinya",
+      "remove": "Hapus",
+      "removeTitle": "Hapus {{name}}?",
+      "removeText": "Charm langsung berhenti berbicara dengan agenmu. Untuk memakainya lagi, pasangkan lagi."
+    },
     "helpWorkspace": "Komputer membantu saat komputer tim penuh atau tidak ada",
     "helpWorkspaceHint": "Setiap komputer hanya membantu jika pemiliknya mengizinkan. Mati: tidak ada yang membantu, apa pun pilihan pemiliknya.",
     "shareInternet": "Agen memakai internet komputer ini",
@@ -18035,7 +18151,20 @@
       "android": "Ponsel Android",
       "androidLine": "Lewat komputer mana pun yang terhubung",
       "iphone": "iPhone",
-      "iphoneLine": "Lewat Mac"
+      "iphoneLine": "Lewat Mac",
+      "charms": "Gadget suara",
+      "charm": "Agentes Charm",
+      "charmLine": "Gadget suara: pasang lewat browser dan terima di sini"
+    },
+    "charm": {
+      "title": "Hubungkan Charm",
+      "step1": "Colokkan Charm ke komputer ini dengan kabel data USB-C.",
+      "step2": "Buka halaman pemasangan. Halaman itu menulis firmware, Wi-Fi, alamat server ini, dan undanganmu ke Charm.",
+      "step2Type": "Di halaman pemasangan Charm, di bagian Hubungkan, gunakan server ini dan undangan ini:",
+      "making": "Membuat undanganmu",
+      "open": "Buka halaman pemasangan",
+      "step3": "Charm minta terhubung dan kamu mendengarnya di sini, dengan suara. Pastikan kodenya sama dengan layar Charm, lalu terima.",
+      "once": "Undangan {{code}}, untuk satu Charm, sampai {{time}}."
     },
     "computer": {
       "title": "Hubungkan komputer lain",
@@ -18450,6 +18579,26 @@
     },
     "titleCloud": "{{name}} berhenti merespons sejak {{ago}}",
     "cloudSub": "Sedang kami tangani"
+  },
+  "gadgetConnect": {
+    "title": "Hubungkan Charm ini?",
+    "lead": "Pastikan kodenya sama dengan yang tampil di layar Charm.",
+    "code": "Kode",
+    "talksTo": "Charm akan berbicara untukmu dengan {{name}} dan agen lain yang kamu ajak bicara, masing-masing di DM-mu dengan mereka.",
+    "model": "Model {{model}} · firmware {{firmware}}",
+    "warning": "Terima hanya jika Charm sedang bersamamu sekarang.",
+    "org": "Ruang kerja",
+    "confirm": "Terima",
+    "deny": "Bukan saya",
+    "loading": "Mencari Charm…",
+    "expiredTitle": "Kode kedaluwarsa",
+    "expired": "Kode ini sudah kedaluwarsa. Minta kode baru di Charm.",
+    "missing": "Kodenya tidak ada. Pindai kode QR di Charm.",
+    "doneTitle": "Charm terhubung",
+    "done": "Selesai. Charm sekarang bisa berbicara dengan {{name}}.",
+    "deniedTitle": "Tidak terhubung",
+    "denied": "Charm tidak dihubungkan. Jika itu bukan milikmu, tidak ada yang mendapat akses.",
+    "home": "Buka agentes"
   },
   "connect": {
     "title": "Hubungkan komputer ini?",

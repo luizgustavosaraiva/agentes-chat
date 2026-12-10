@@ -376,7 +376,11 @@
       "plugins.googlePlay.name",
       "plugins.kind.plugin",
       "plugins.settings.title",
-      "codeSessions.summary.offline"
+      "codeSessions.summary.offline",
+      "devices.filter.gadgets",
+      "devices.gadgets.title",
+      "devices.gadgets.kind",
+      "gadgetConnect.org"
     ],
     "es": [
       "artifacts.versionShort",
@@ -698,7 +702,10 @@
       "plugins.googlePlay.name",
       "plugins.kind.plugin",
       "plugins.settings.title",
-      "settings.kinds.video"
+      "settings.kinds.video",
+      "devices.filter.gadgets",
+      "devices.gadgets.title",
+      "devices.gadgets.kind"
     ],
     "fr": [
       "aiHub.detail.agents",
@@ -1267,7 +1274,13 @@
       "plugins.agentLabel",
       "plugins.settings.versionLabel",
       "codeSessions.tabs.conversationN",
-      "codeSessions.tabs.newConversation"
+      "codeSessions.tabs.newConversation",
+      "voiceSetup.gadget.styles.informative",
+      "devices.filter.gadgets",
+      "devices.gadgets.title",
+      "devices.gadgets.kind",
+      "devices.gadgets.version",
+      "gadgetConnect.code"
     ],
     "de": [
       "artifacts.versionShort",
@@ -1822,7 +1835,16 @@
       "codeSessions.summary.offline",
       "codeSessions.tabs.screenshot",
       "live.conversation.what.element",
-      "settings.kinds.video"
+      "settings.kinds.video",
+      "voiceSetup.gadget.styles.warm",
+      "devices.filter.gadgets",
+      "devices.gadgets.title",
+      "devices.gadgets.kind",
+      "devices.gadgets.offline",
+      "devices.gadgets.version",
+      "devices.gadgets.screenLive",
+      "gadgetConnect.code",
+      "gadgetConnect.org"
     ],
     "it": [
       "artifacts.versionShort",
@@ -2266,7 +2288,9 @@
       "plugins.kind.plugin",
       "plugins.settings.computerLabel",
       "codeSessions.summary.offline",
-      "codeSessions.tabs.screenshot"
+      "codeSessions.tabs.screenshot",
+      "devices.gadgets.kind",
+      "devices.gadgets.offline"
     ],
     "nl": [
       "aiHub.detail.agents",
@@ -2995,7 +3019,16 @@
       "plugins.settings.computerLabel",
       "codeSessions.summary.offline",
       "codeSessions.tabs.screenshot",
-      "live.conversation.what.element"
+      "live.conversation.what.element",
+      "voiceSetup.gadget.styles.warm",
+      "voiceSetup.gadget.model",
+      "devices.filter.gadgets",
+      "devices.gadgets.title",
+      "devices.gadgets.kind",
+      "devices.gadgets.offline",
+      "devices.gadgets.screenLive",
+      "gadgetConnect.code",
+      "gadgetConnect.model"
     ],
     "ja": [
       "artifacts.versionShort",
@@ -3196,7 +3229,10 @@
       "plugins.xApi.name",
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
-      "plugins.googlePlay.name"
+      "plugins.googlePlay.name",
+      "devices.filter.gadgets",
+      "devices.gadgets.title",
+      "devices.gadgets.kind"
     ],
     "ko": [
       "artifacts.versionShort",
@@ -3391,7 +3427,10 @@
       "plugins.xApi.name",
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
-      "plugins.googlePlay.name"
+      "plugins.googlePlay.name",
+      "devices.filter.gadgets",
+      "devices.gadgets.title",
+      "devices.gadgets.kind"
     ],
     "zh-Hans": [
       "artifacts.versionShort",
@@ -3575,7 +3614,10 @@
       "plugins.xApi.name",
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
-      "plugins.googlePlay.name"
+      "plugins.googlePlay.name",
+      "devices.filter.gadgets",
+      "devices.gadgets.title",
+      "devices.gadgets.kind"
     ],
     "id": [
       "artifacts.versionShort",
@@ -3947,7 +3989,11 @@
       "plugins.appStoreConnect.name",
       "plugins.googlePlay.name",
       "plugins.kind.plugin",
-      "codeSessions.summary.offline"
+      "codeSessions.summary.offline",
+      "voiceSetup.gadget.model",
+      "devices.gadgets.kind",
+      "devices.gadgets.offline",
+      "gadgetConnect.model"
     ],
     "tr": [
       "artifacts.versionShort",
@@ -4186,7 +4232,9 @@
       "plugins.xApi.name",
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
-      "plugins.googlePlay.name"
+      "plugins.googlePlay.name",
+      "voiceSetup.gadget.model",
+      "devices.gadgets.kind"
     ],
     "pl": [
       "artifacts.versionShort",
@@ -4555,7 +4603,10 @@
       "plugins.googlePlay.name",
       "plugins.agentLabel",
       "codeSessions.summary.offline",
-      "live.conversation.what.element"
+      "live.conversation.what.element",
+      "voiceSetup.gadget.model",
+      "devices.gadgets.kind",
+      "devices.gadgets.offline"
     ],
     "ru": [
       "artifacts.versionShort",
@@ -4750,15 +4801,39 @@
       "plugins.xApi.name",
       "plugins.telegram.name",
       "plugins.appStoreConnect.name",
-      "plugins.googlePlay.name"
+      "plugins.googlePlay.name",
+      "devices.filter.gadgets",
+      "devices.gadgets.title",
+      "devices.gadgets.kind"
     ]
   },
   "mobile-base": {
-    "pt-BR": ["auth.server.placeholder", "push.ask.minutes"],
-    "es": ["auth.server.placeholder", "push.ask.minutes"],
-    "fr": ["a11y.agent", "a11y.agentPlain", "auth.server.placeholder", "push.ask.minutes"],
-    "de": ["a11y.agentPlain", "auth.connect.on", "auth.server.line", "auth.server.placeholder"],
-    "it": ["auth.connect.on", "auth.server.line", "auth.server.placeholder", "push.ask.minutes"],
+    "pt-BR": [
+      "auth.server.placeholder",
+      "push.ask.minutes"
+    ],
+    "es": [
+      "auth.server.placeholder",
+      "push.ask.minutes"
+    ],
+    "fr": [
+      "a11y.agent",
+      "a11y.agentPlain",
+      "auth.server.placeholder",
+      "push.ask.minutes"
+    ],
+    "de": [
+      "a11y.agentPlain",
+      "auth.connect.on",
+      "auth.server.line",
+      "auth.server.placeholder"
+    ],
+    "it": [
+      "auth.connect.on",
+      "auth.server.line",
+      "auth.server.placeholder",
+      "push.ask.minutes"
+    ],
     "nl": [
       "a11y.agent",
       "a11y.agentPlain",
@@ -4767,13 +4842,32 @@
       "auth.server.placeholder",
       "push.ask.minutes"
     ],
-    "ja": ["auth.server.placeholder"],
-    "ko": ["auth.server.placeholder"],
-    "zh-Hans": ["auth.server.placeholder"],
-    "id": ["auth.connect.on", "auth.server.line", "auth.server.placeholder"],
-    "pl": ["a11y.agent", "a11y.agentPlain", "auth.server.placeholder", "push.ask.minutes"],
-    "ru": ["auth.server.placeholder"],
-    "tr": ["auth.server.placeholder"]
+    "ja": [
+      "auth.server.placeholder"
+    ],
+    "ko": [
+      "auth.server.placeholder"
+    ],
+    "zh-Hans": [
+      "auth.server.placeholder"
+    ],
+    "id": [
+      "auth.connect.on",
+      "auth.server.line",
+      "auth.server.placeholder"
+    ],
+    "pl": [
+      "a11y.agent",
+      "a11y.agentPlain",
+      "auth.server.placeholder",
+      "push.ask.minutes"
+    ],
+    "ru": [
+      "auth.server.placeholder"
+    ],
+    "tr": [
+      "auth.server.placeholder"
+    ]
   },
   "mobile-features": {
     "pt-BR": [

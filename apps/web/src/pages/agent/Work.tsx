@@ -64,6 +64,7 @@ import { Link } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NO_COMPUTER, useNoComputer } from "@/components/AgentComputer";
+import { AgentVoiceDialog, useAgentVoiceLabel } from "@/components/AgentVoice";
 import { usePlanHold } from "@/components/ai/plan-hold";
 import { SiteIcon } from "@/components/browser/SiteIcon";
 import { useConnectAi } from "@/components/connect-ai-context";
@@ -88,7 +89,7 @@ import "@/components/browser/browser.css";
  * (`brain/`), each of its screens saving its own change.
  */
 
-export type WorkDialog = "brain" | "computer" | "browser";
+export type WorkDialog = "brain" | "computer" | "browser" | "voice";
 
 /**
  * A cell of the memory's counts, or (`row`) a row of the overview's fact sheet (Ficha.tsx): its icon, what it is, the value; a button
@@ -325,6 +326,7 @@ export function WorkCard({
             onOpen={() => onOpen("browser")}
           />
         )}
+        <VoiceCell open={open === "voice"} onOpen={() => onOpen("voice")} />
         {after}
       </section>
       {machine && !machine.online && kind !== "model" && (
@@ -520,7 +522,37 @@ export function WorkDialogs({
   if (open === "brain") return <BrainDialog onClose={onClose} at={brainAt} />;
   if (open === "computer") return <ComputerDialog onClose={onClose} />;
   if (open === "browser") return <BrowserDialog onClose={onClose} />;
+  if (open === "voice") return <VoiceDialog onClose={onClose} />;
   return null;
+}
+
+// ── Voz no Charm ────────────────────────────────────────────────────────────
+
+/**
+ * The voice it speaks in on Charms, beside who thinks: its own, or the server's. Only where Charms have a voice set
+ * up (Configurações › Voz). Who edits the agent changes it in the dialog; everyone else reads it there.
+ */
+function VoiceCell({ open, onOpen }: { open: boolean; onOpen: () => void }) {
+  const { t } = useTranslation();
+  const { agent } = useAgentEdit();
+  const label = useAgentVoiceLabel(agent);
+  if (!label) return null;
+  return (
+    <Cell
+      row
+      icon={<Icon name="volume" size={16} />}
+      label={t("agentPage.work.cell.voice")}
+      value={label}
+      open={open}
+      openLabel={t("agentPage.work.open.voice")}
+      onOpen={onOpen}
+    />
+  );
+}
+
+function VoiceDialog({ onClose }: { onClose: () => void }) {
+  const { agent } = useAgentEdit();
+  return <AgentVoiceDialog agent={agent} onClose={onClose} />;
 }
 
 /** The computers this person may give the agent (the server checks again). */

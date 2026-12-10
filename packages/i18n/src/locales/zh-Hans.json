@@ -6053,6 +6053,9 @@
       "catchUpClosedAskerTaskAny": "<b>{{name}}</b> 没有回复：{{who}} 取消了任务",
       "machineConnected": "<b>{{name}}</b> 连接了电脑 <b>{{label}}</b>",
       "machineConnectedAny": "<b>{{name}}</b> 连接了一台电脑",
+      "gadgetUpdate": "你的 Charm <b>{{label}}</b> 有新版本 <b>{{version}}</b> 可用",
+      "gadgetUpdateImportant": "你的 Charm <b>{{label}}</b> 有重要更新 <b>{{version}}</b>",
+      "gadgetPairRequest": "你的 Charm <b>{{label}}</b> 请求连接，代码为 <b>{{code}}</b>",
       "browserHandoff": "<b>{{name}}</b> 需要你在浏览器中协助",
       "secretRequest": "<b>{{name}}</b> 请你提供一项机密信息",
       "desktopHandoff": "<b>{{name}}</b> 需要你在电脑上协助",
@@ -6432,7 +6435,8 @@
         "brain": "思考方式",
         "brainWith": "用 {{plan}} 思考",
         "browser": "浏览器",
-        "effort": "{{level}}投入"
+        "effort": "{{level}}投入",
+        "voice": "Charm 上的声音"
       },
       "browser": {
         "off": "不浏览网站",
@@ -6446,7 +6450,8 @@
         "brain": "更换思考方式",
         "computer": "更换他的工作位置",
         "computer_female": "更换她的工作位置",
-        "browser": "更换浏览器设置"
+        "browser": "更换浏览器设置",
+        "voice": "更改 Charm 上的声音"
       },
       "saved": {
         "brain": "{{name}} 现在使用 {{brain}} 思考。",
@@ -12127,7 +12132,78 @@
       "ownerPhone": "请在网页版或桌面应用的 设置 › 语音 中选择。在那之前，语音消息会以所有人都能播放的音频发送，智能体听不到。"
     }
   },
+  "agentVoice": {
+    "title": "小设备上的声音",
+    "subtitle": "在语音小设备上怎么说话",
+    "server": "服务器的声音（{{voice}}）",
+    "serverHint": "没有自己声音的所有智能体",
+    "serverPlain": "服务器的声音",
+    "hear": "试听",
+    "sample": "你好！我是 {{name}}，这是我的声音。"
+  },
   "voiceSetup": {
+    "gadget": {
+      "title": "Charm 的语音",
+      "providerHint": {
+        "gemini": "30 种会说葡萄牙语的声音，使用 Google AI Studio 密钥",
+        "elevenlabs": "你账号里的声音，包括克隆的声音",
+        "openai": "OpenAI，或同样格式的服务器（Groq、Edge、Kokoro）"
+      },
+      "url": "服务器地址",
+      "urlHint": "OpenAI：https://api.openai.com/v1。Groq：https://api.groq.com/openai/v1。或你自己的语音服务器。",
+      "keyKept": "已保存的密钥以 {{hint}} 结尾。留空即保留。",
+      "keyServer": "正在使用服务器上设置的密钥。留空即保留。",
+      "voice": "声音",
+      "voicePick": "选择声音",
+      "voiceSearch": "搜索声音",
+      "voiceNone": "没有这个名字的声音",
+      "styles": {
+        "bright": "明亮",
+        "upbeat": "欢快",
+        "informative": "讲解型",
+        "firm": "坚定",
+        "excitable": "兴奋",
+        "youthful": "年轻",
+        "breezy": "轻快",
+        "easygoing": "随和",
+        "breathy": "气声",
+        "clear": "清晰",
+        "smooth": "圆润",
+        "gravelly": "沙哑",
+        "soft": "柔和",
+        "even": "平稳",
+        "mature": "成熟",
+        "forward": "直接",
+        "friendly": "友善",
+        "casual": "轻松",
+        "gentle": "温柔",
+        "lively": "活泼",
+        "knowledgeable": "博学",
+        "warm": "温暖"
+      },
+      "model": "模型",
+      "defaultModel": "服务商默认",
+      "hear": "试听",
+      "save": "保存",
+      "forget": "删除",
+      "saved": "已保存。Charm 从下一条回复起用这个声音说话。",
+      "sample": "你好，我在你的 Charm 上就是这样说话的。",
+      "inUse": "使用中：{{provider}}，声音 {{voice}}",
+      "inUseEnv": "使用中：服务器的设置（{{provider}}，声音 {{voice}}）",
+      "none": "还没有声音：Charm 以文字显示回复",
+      "defaultVoice": "默认",
+      "paidOnly": "付费套餐",
+      "errors": {
+        "failed": "语音提供商没有用这些信息说话。请检查密钥、地址和语音。",
+        "keyInvalid": "提供商拒绝了密钥。请检查是否完整复制，或创建一个新密钥。",
+        "keyPermissions": "密钥缺少权限。请在 ElevenLabs 创建一个带有 Text to Speech 以及 Voices 和 Models 读取权限的密钥。",
+        "noCredit": "语音提供商账户的额度已用完。请等待每月续期或更换套餐。",
+        "voicePaid": "此语音只能在提供商的付费套餐中使用。请选择其他语音或更换套餐。",
+        "voiceMissing": "提供商那里已没有此语音。请选择其他语音。",
+        "busy": "语音提供商现在繁忙。请几秒后再试。",
+        "blocked": "提供商因异常活动封禁了免费账户，这在从服务器调用时很常见。付费套餐可以解决。"
+      }
+    },
     "title": "把语音转成文字的服务",
     "switch": {
       "title": "语音消息",
@@ -17731,7 +17807,8 @@
       "label": "显示",
       "all": "全部",
       "computers": "电脑",
-      "phones": "手机"
+      "phones": "手机",
+      "gadgets": "Charms"
     },
     "how": "设备的工作方式",
     "back": "设备",
@@ -17812,6 +17889,45 @@
     },
     "helpUseHint": "只作后备：团队的电脑满载或不在线时，你的智能体才来这里。优先用于我的智能体：只要这台电脑空闲，它们的请求、例行任务和长时间工作就从这里开始，回复别人的消息则只在团队的电脑满载或不在线时才来这里。两种方式都使用这台电脑上登录的 AI 账号。",
     "helpUseTeamHint": "只作后备：任何人的智能体在自己的电脑满载或不在线时来这里，使用其所有者在这台电脑上登录的 AI 账号。优先用于我的智能体：只要这台电脑空闲，你的智能体的请求、例行任务和长时间工作就从这里开始。",
+    "gadgets": {
+      "title": "Charms",
+      "kind": "Charm · {{model}}",
+      "errors": {
+        "notFound": "这个 Charm 已不存在。请刷新页面。",
+        "offline": "Charm 未连接。请打开它并检查它的 Wi-Fi。",
+        "screenTimeout": "Charm 没有及时发送屏幕。请确认它已开机，然后重试。",
+        "codeNotFound": "此代码不存在或已过期。请在 Charm 上重新开始。",
+        "noRightHand": "此工作区的助手现在无法与你交谈。",
+        "agentUnavailable": "此代理无法通过 Charm 与你交谈。",
+        "tooManyInvites": "你未使用的 Charm 邀请太多了。请使用其中一个，或等它们过期。",
+        "invitedElsewhere": "这个 Charm 是由其他人邀请的，或是为另一个工作区邀请的。只有那个人可以接受。"
+      },
+      "ready": "已连接",
+      "offline": "离线",
+      "busy": "正在更新",
+      "version": "版本 {{version}}",
+      "available": "新版本：{{version}}",
+      "onlyYou": "仅你",
+      "screen": "查看屏幕",
+      "screenTitle": "{{name}} 的屏幕",
+      "screenText": "Charm 现在显示的内容。只有在你请求时才会发送图像。",
+      "screenAlt": "Charm 的屏幕",
+      "screenLive": "实时",
+      "screenAgain": "新图像",
+      "screenDownload": "下载 PNG",
+      "screenTimeout": "Charm 没有发送屏幕。它需要 0.16.0 或更新的固件：请从 ⋯ 菜单更新。",
+      "screenOffline": "Charm 处于离线状态。请打开它后重试。",
+      "update": "更新到 {{version}}",
+      "updateHint": "你的 Charm 现在安装并重启。请保持开机。",
+      "asked": "已发送到 Charm",
+      "installing": "正在安装 {{version}} · Charm 会自动重启",
+      "busyText": "Charm 正在对话：请在对话结束后再试",
+      "failed": "未更新：{{why}}",
+      "offlineHint": "打开 Charm 才能更新",
+      "remove": "移除",
+      "removeTitle": "移除 {{name}}？",
+      "removeText": "它会立即停止与你的智能体对话。要再次使用，请重新配对。"
+    },
     "helpWorkspace": "团队的电脑满载或不在线时，其他电脑来帮忙",
     "helpWorkspaceHint": "每台电脑只有在其所有者允许时才会帮忙。关闭：无论所有者如何选择，都不会有电脑帮忙。",
     "shareInternet": "智能体使用这台电脑的网络",
@@ -18044,7 +18160,20 @@
       "android": "Android 手机",
       "androidLine": "通过任意一台已连接的电脑",
       "iphone": "iPhone",
-      "iphoneLine": "通过 Mac"
+      "iphoneLine": "通过 Mac",
+      "charms": "语音小设备",
+      "charm": "Agentes Charm",
+      "charmLine": "语音小设备：在浏览器中安装，在这里接受"
+    },
+    "charm": {
+      "title": "连接 Charm",
+      "step1": "用 USB-C 数据线把 Charm 连接到这台电脑。",
+      "step2": "打开安装页面。它会把固件、Wi-Fi、此服务器的地址和你的邀请写入 Charm。",
+      "step2Type": "在 Charm 安装页面的“连接”中，使用此服务器和此邀请：",
+      "making": "正在创建你的邀请",
+      "open": "打开安装页面",
+      "step3": "Charm 请求连接时，这里会响铃提醒你。确认代码与 Charm 屏幕上的一致后接受。",
+      "once": "邀请 {{code}}，供一台 Charm 使用，至 {{time}}。"
     },
     "computer": {
       "title": "连接另一台电脑",
@@ -18459,6 +18588,26 @@
     },
     "titleCloud": "{{name}} 在{{ago}}停止响应",
     "cloudSub": "我们正在处理"
+  },
+  "gadgetConnect": {
+    "title": "连接这个 Charm？",
+    "lead": "请确认代码与 Charm 屏幕上显示的一致。",
+    "code": "代码",
+    "talksTo": "它会代你与 {{name}} 以及你交谈的其他智能体对话，各自在你与它们的私信中进行。",
+    "model": "型号 {{model}} · 固件 {{firmware}}",
+    "warning": "只有当 Charm 此刻就在你身边时才接受。",
+    "org": "工作区",
+    "confirm": "接受",
+    "deny": "不是我",
+    "loading": "正在查找 Charm…",
+    "expiredTitle": "代码已过期",
+    "expired": "这个代码已过期。请在 Charm 上获取新代码。",
+    "missing": "缺少代码。请扫描 Charm 上的二维码。",
+    "doneTitle": "Charm 已连接",
+    "done": "完成。Charm 现在可以与 {{name}} 对话了。",
+    "deniedTitle": "未连接",
+    "denied": "Charm 未连接。如果它不是你的，没有人获得访问权限。",
+    "home": "前往 agentes"
   },
   "connect": {
     "title": "连接这台电脑？",

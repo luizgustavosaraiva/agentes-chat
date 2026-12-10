@@ -1223,3 +1223,37 @@ html:not([data-pointer]) .dv-screen:focus-visible {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* ---------- Voice gadget rows and their screen ------------------------------------------------------------------
+   A gadget's picture is its kind's icon in the portrait's 48 box, on a rounded tile like the device's own body. */
+.dv-gadget-pic {
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
+  color: var(--ink-muted);
+}
+/* The gadget's 240 by 240 screen at twice its size, its pixels kept square (a picture to check a layout by). */
+.dv-gadget-screen {
+  display: flex;
+  justify-content: center;
+}
+.dv-gadget-screen__img {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  image-rendering: pixelated;
+}
+.dv-gadget-screen__wait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dv-gadget-screen__live {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-inline-end: auto;
+  font-size: var(--text-sm);
+}

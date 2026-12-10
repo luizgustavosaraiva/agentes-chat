@@ -178,6 +178,53 @@ export interface LocalSpeech {
 }
 
 /** What `PUT /api/app/speech-key` takes: tried with the provider before it is kept. */
+/** Who speaks replies on voice gadgets (`GET /api/app/voice-out`): the owner's choice, never its key. */
+export type VoiceOutProvider = "openai" | "gemini" | "elevenlabs";
+export interface VoiceOutView {
+  provider: VoiceOutProvider | null;
+  url: string | null;
+  model: string | null;
+  voice: string | null;
+  /** The key's last 4 characters. */
+  hint: string | null;
+  state: "off" | "ok" | "invalid";
+  /** What the server's environment sets, used while nothing is saved. */
+  env: { provider: VoiceOutProvider; voice: string | null } | null;
+}
+/** A model or voice a provider offers (`POST /api/app/voice-out/options`). */
+export interface VoiceOutOption {
+  id: string;
+  name: string;
+  /** Gemini: a word of `voiceSetup.gadget.styles`; ElevenLabs: the provider's own words. */
+  style?: string;
+  previewUrl?: string;
+  /** ElevenLabs: a Voice Library voice its owner keeps from free accounts. */
+  paidOnly?: boolean;
+}
+export interface VoiceOutOptions {
+  models: VoiceOutOption[];
+  voices: VoiceOutOption[];
+  listedModels: boolean;
+  listedVoices: boolean;
+}
+
+/** The voices an agent can speak in on voice gadgets (`GET /api/app/voice-out/agent-voices`). */
+export interface AgentVoices {
+  provider: VoiceOutProvider;
+  /** The voice of an agent without its own. */
+  voice: string | null;
+  voices: VoiceOutOption[];
+}
+
+export interface VoiceOutInput {
+  provider: VoiceOutProvider;
+  url?: string;
+  /** Left out: the saved key (changing only the voice). */
+  apiKey?: string;
+  model?: string;
+  voice?: string;
+}
+
 export interface SpeechKeyInput {
   provider: SpeechProvider;
   apiKey?: string;
@@ -1160,6 +1207,8 @@ export interface Agent {
    * workspace allows. Absent: on (the default).
    */
   mediaReplies?: boolean;
+  /** Its own voice on voice gadgets; null: the server's voice. */
+  voice?: string | null;
   /** Its autonomy brakes (ADR 0131); absent from an older server (the defaults). */
   brakes?: AgentBrakes;
   /** How much it asks before acting (ADR 0173); absent from an older server (`risky`). */
@@ -1382,6 +1431,8 @@ export interface AgentInput {
   proposal?: string;
   /** Its stickers and GIFs after a light reply (ADR 0091); same permission as editing the agent. */
   mediaReplies?: boolean;
+  /** Its own voice on voice gadgets; null: the server's voice. */
+  voice?: string | null;
   /** The Autonomia it starts with (the last setup's, ADR 0094): only an admin or its own owner sends it. */
   autonomy?: CommandApproval;
   /** Its autonomy brakes (ADR 0131); the fields given change. Same permission as editing the agent. */
@@ -8266,6 +8317,13 @@ export type NotificationKind =
   | "reaction"
   /** ADR 0036 §5: a new computer joined the organization (admins). `source.machineId`; `source.label` = its name. */
   | "machine_connected"
+  /** ADR 0294: a new firmware for the person's Charm. `source.gadgetId`, `label` its name; `latest.title` the version. */
+  | "gadget_update"
+  /**
+   * A Charm sent its person's invitation and asks to connect (waiting, with a sound). `source.label` its board;
+   * `latest.title` the code it shows, to compare before accepting.
+   */
+  | "gadget_pair_request"
   /** A computer ran a connect link and asks to join (its maker). `source.requestId`; `source.label` = its name. */
   | "device.join_request"
   /** Someone else's agent uses this person's device (once per run). `source.phoneId` or `machineId`; Stop. */
@@ -8523,6 +8581,8 @@ export interface NotificationSource {
   accountId?: string;
   /** `machine_connected`: the computer. */
   machineId?: string;
+  /** `gadget_update`: the Charm. */
+  gadgetId?: string;
   /** Bring your own devices: the join or access request, and the phone. */
   requestId?: string;
   phoneId?: string;
@@ -10190,4 +10250,52 @@ export interface IntegrationAppSecrets {
   app: IntegrationApp;
   token?: string;
   webhookSecret?: string | null;
+}
+
+/** A voice gadget paired to the signed-in person: it talks to their workspace's right hand. */
+export interface Gadget {
+  id: string;
+  name: string;
+  model: string;
+  firmware: string;
+  /** Its board (`waveshare-154`, `spotpear-154-muma`…): each board installs only the firmware built for it. */
+  board: string;
+  /** The newest firmware the server offers for its board (in the list of gadgets). */
+  offer?: GadgetFirmwareOffer;
+  lastSeenAt: string | null;
+  createdAt: string;
+  /** Heard from in the last few minutes. */
+  online: boolean;
+  /** An update asked from the app, as the gadget last said: `failed` and `busy` carry the reason in `text`. */
+  update: { state: "asked" | "installing" | "busy" | "failed"; version: string; text: string; at: string } | null;
+}
+
+/** The newest gadget firmware the server offers, or null. */
+export type GadgetFirmwareOffer = {
+  version: string;
+  notes: string;
+  /** It runs a version older than the release's `min-version`: updating matters. */
+  important?: boolean;
+} | null;
+
+/** What asked for a gadget pairing code (`/conectar-gadget`). */
+export interface GadgetPairRequest {
+  /** `K7Q·4ZP`, as the gadget shows it. */
+  userCode: string;
+  model: string;
+  firmware: string;
+  expiresAt: string;
+  /** The workspace of my invitation, when this Charm sent it: the page picks it. */
+  invitedOrgId: string | null;
+}
+
+/** An invitation to connect my Charm without a QR code (`POST …/gadgets/invites`), shown once. */
+export interface GadgetInvite {
+  /** `K7Q4-ZP3M`. */
+  code: string;
+  expiresAt: string;
+  /** This server's address, which the Charm will talk to. */
+  server: string;
+  /** The install page with the address and the invitation filled in; `null` when this server names none. */
+  installUrl: string | null;
 }

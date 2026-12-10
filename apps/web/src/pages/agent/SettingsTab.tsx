@@ -66,6 +66,7 @@ import { BLANK_LOOK, cleanHandle } from "@/lib/new-agent";
 import { BrakesCard } from "./BrakesCard";
 import { CardHead, useAgentEdit, WasLine } from "./context";
 import { ReadOnlyNote, useVisibleChannels } from "./pieces";
+import { VoiceCard } from "./VoiceCard";
 
 const SECTION_ICON: Record<AgentSection, IconName> = {
   identity: "person",
@@ -373,6 +374,7 @@ export function SettingsTab({
               )}
             </Section>
           )}
+          {has("identity") && <VoiceCard />}
 
           {has("budget") && (
             <Section id="budget" title={t("agentPage.settings.budget")} fields={["budget"]}>

@@ -6758,6 +6758,9 @@
       "catchUpClosedAskerTaskAny": "<b>{{name}}</b> nie odpowiedział: {{who}} anulował zadanie",
       "machineConnected": "Komputer <b>{{label}}</b> podłączony przez <b>{{name}}</b>",
       "machineConnectedAny": "Nowy komputer podłączony przez <b>{{name}}</b>",
+      "gadgetUpdate": "Wersja <b>{{version}}</b> jest dostępna dla Twojego Charma <b>{{label}}</b>",
+      "gadgetUpdateImportant": "Ważna aktualizacja <b>{{version}}</b> dla Twojego Charma <b>{{label}}</b>",
+      "gadgetPairRequest": "Twój Charm <b>{{label}}</b> prosi o połączenie, z kodem <b>{{code}}</b>",
       "browserHandoff": "<b>{{name}}</b> potrzebuje cię w przeglądarce",
       "secretRequest": "Prośba o sekret od <b>{{name}}</b>",
       "desktopHandoff": "<b>{{name}}</b> potrzebuje cię przy komputerze",
@@ -7182,7 +7185,8 @@
         "brain": "Myśli z",
         "brainWith": "Myśli z {{plan}}",
         "browser": "Przeglądarka",
-        "effort": "wysiłek: {{level}}"
+        "effort": "wysiłek: {{level}}",
+        "voice": "Głos na Charmach"
       },
       "browser": {
         "off": "nie przegląda stron",
@@ -7196,7 +7200,8 @@
         "brain": "Zmień, kto myśli",
         "computer": "Zmień, gdzie pracuje",
         "computer_female": "Zmień, gdzie pracuje",
-        "browser": "Zmień przeglądarkę"
+        "browser": "Zmień przeglądarkę",
+        "voice": "Zmień głos na Charmach"
       },
       "saved": {
         "brain": "{{name}} myśli teraz z {{brain}}.",
@@ -13483,7 +13488,78 @@
       "ownerPhone": "Wybierz to w Ustawienia › Głos w przeglądarce albo w aplikacji na komputer. Do tego czasu wiadomości głosowe idą jako nagrania, które każdy może odtworzyć, a agenci ich nie słyszą."
     }
   },
+  "agentVoice": {
+    "title": "Głos na gadżecie",
+    "subtitle": "Jak mówi na gadżetach głosowych",
+    "server": "Głos serwera ({{voice}})",
+    "serverHint": "Dla każdego agenta bez własnego głosu",
+    "serverPlain": "Głos serwera",
+    "hear": "Posłuchaj",
+    "sample": "Cześć! Jestem {{name}}, a to mój głos."
+  },
   "voiceSetup": {
+    "gadget": {
+      "title": "Głos Charmów",
+      "providerHint": {
+        "gemini": "30 głosów mówiących po portugalsku, z kluczem Google AI Studio",
+        "elevenlabs": "Głosy z twojego konta, także sklonowane",
+        "openai": "OpenAI lub serwer w tym samym formacie (Groq, Edge, Kokoro)"
+      },
+      "url": "Adres serwera",
+      "urlHint": "OpenAI: https://api.openai.com/v1. Groq: https://api.groq.com/openai/v1. Albo własny serwer głosu.",
+      "keyKept": "Zapisany klucz kończy się na {{hint}}. Zostaw puste, aby go zachować.",
+      "keyServer": "Używany jest klucz ustawiony na serwerze. Zostaw puste, aby go zachować.",
+      "voice": "Głos",
+      "voicePick": "Wybierz głos",
+      "voiceSearch": "Szukaj głosów",
+      "voiceNone": "Brak głosu o tej nazwie",
+      "styles": {
+        "bright": "Jasny",
+        "upbeat": "Radosny",
+        "informative": "Rzeczowy",
+        "firm": "Stanowczy",
+        "excitable": "Pełen zapału",
+        "youthful": "Młodzieńczy",
+        "breezy": "Lekki",
+        "easygoing": "Spokojny",
+        "breathy": "Szepczący",
+        "clear": "Wyraźny",
+        "smooth": "Gładki",
+        "gravelly": "Chrapliwy",
+        "soft": "Miękki",
+        "even": "Zrównoważony",
+        "mature": "Dojrzały",
+        "forward": "Bezpośredni",
+        "friendly": "Przyjazny",
+        "casual": "Swobodny",
+        "gentle": "Łagodny",
+        "lively": "Żywy",
+        "knowledgeable": "Znający się",
+        "warm": "Ciepły"
+      },
+      "model": "Model",
+      "defaultModel": "Domyślny dostawcy",
+      "hear": "Posłuchaj",
+      "save": "Zapisz",
+      "forget": "Zapomnij",
+      "saved": "Zapisano. Charmy mówią tym głosem od następnej odpowiedzi.",
+      "sample": "Cześć, tak będę brzmieć na twoim Charmie.",
+      "inUse": "W użyciu: {{provider}}, głos {{voice}}",
+      "inUseEnv": "W użyciu: ustawienie serwera ({{provider}}, głos {{voice}})",
+      "none": "Jeszcze bez głosu: Charmy pokazują odpowiedzi jako tekst",
+      "defaultVoice": "domyślny",
+      "paidOnly": "Płatny plan",
+      "errors": {
+        "failed": "Dostawca głosu nie przemówił z tymi danymi. Sprawdź klucz, adres i głos.",
+        "keyInvalid": "Dostawca odrzucił klucz. Sprawdź, czy został skopiowany w całości, albo utwórz nowy.",
+        "keyPermissions": "Kluczowi brakuje uprawnień. W ElevenLabs utwórz klucz z Text to Speech oraz odczytem Voices i Models.",
+        "noCredit": "Na koncie u dostawcy głosu skończyły się kredyty. Poczekaj na miesięczne odnowienie albo zmień plan.",
+        "voicePaid": "Ten głos działa tylko w płatnym planie dostawcy. Wybierz inny głos albo zmień plan.",
+        "voiceMissing": "Tego głosu nie ma już u dostawcy. Wybierz inny.",
+        "busy": "Dostawca głosu jest teraz zajęty. Spróbuj ponownie za kilka sekund.",
+        "blocked": "Dostawca zablokował darmowe konto z powodu nietypowej aktywności, co często zdarza się przy wywołaniach z serwerów. Płatny plan to rozwiązuje."
+      }
+    },
     "title": "Co zamienia głos na tekst",
     "switch": {
       "title": "Wiadomości głosowe",
@@ -19518,7 +19594,8 @@
       "label": "Pokaż",
       "all": "Wszystkie",
       "computers": "Komputery",
-      "phones": "Telefony"
+      "phones": "Telefony",
+      "gadgets": "Charmy"
     },
     "how": "Jak działają urządzenia",
     "back": "Urządzenia",
@@ -19608,6 +19685,45 @@
     },
     "helpUseHint": "Tylko jako zapas: twoi agenci przychodzą tutaj, gdy komputer zespołu jest pełny lub niedostępny. Najpierw dla moich agentów: ich prośby, rutyny i długie zadania zaczynają się tutaj, kiedy tylko ten komputer jest wolny, a odpowiedzi dla ludzi tylko wtedy, gdy komputer zespołu jest pełny lub niedostępny. Obie opcje używają kont AI zalogowanych na tym komputerze.",
     "helpUseTeamHint": "Tylko jako zapas: agenci każdej osoby przychodzą tutaj, gdy ich komputer jest pełny lub niedostępny, i używają konta AI, które ich właściciel zalogował na tym komputerze. Najpierw dla moich agentów: prośby, rutyny i długie zadania twoich agentów zaczynają się tutaj, kiedy tylko ten komputer jest wolny.",
+    "gadgets": {
+      "title": "Charmy",
+      "kind": "Charm · {{model}}",
+      "errors": {
+        "notFound": "Ten Charm już nie istnieje. Odśwież stronę.",
+        "offline": "Charm jest rozłączony. Włącz go i sprawdź jego Wi-Fi.",
+        "screenTimeout": "Charm nie wysłał ekranu na czas. Sprawdź, czy jest włączony, i spróbuj ponownie.",
+        "codeNotFound": "Ten kod jest nieznany lub wygasł. Zacznij od nowa na Charmie.",
+        "noRightHand": "Asystent tego obszaru roboczego nie może teraz z tobą rozmawiać.",
+        "agentUnavailable": "Ten agent nie może z tobą rozmawiać przez Charm.",
+        "tooManyInvites": "Masz za dużo otwartych zaproszeń Charm. Użyj jednego albo poczekaj, aż wygasną.",
+        "invitedElsewhere": "Ten Charm zaprosił ktoś inny albo do innej przestrzeni roboczej. Tylko ta osoba może go zaakceptować."
+      },
+      "ready": "Połączony",
+      "offline": "Offline",
+      "busy": "Aktualizacja",
+      "version": "Wersja {{version}}",
+      "available": "Nowa wersja: {{version}}",
+      "onlyYou": "Tylko ty",
+      "screen": "Zobacz ekran",
+      "screenTitle": "Ekran: {{name}}",
+      "screenText": "To, co Charm teraz pokazuje. Wysyła obraz tylko wtedy, gdy o to poprosisz.",
+      "screenAlt": "Ekran Charma",
+      "screenLive": "Na żywo",
+      "screenAgain": "Nowy obraz",
+      "screenDownload": "Pobierz PNG",
+      "screenTimeout": "Charm nie wysłał ekranu. Potrzebuje oprogramowania 0.16.0 lub nowszego: zaktualizuj go z menu ⋯.",
+      "screenOffline": "Charm jest offline. Włącz go i spróbuj ponownie.",
+      "update": "Zaktualizuj do {{version}}",
+      "updateHint": "Twój Charm instaluje ją teraz i uruchamia się ponownie. Nie wyłączaj go.",
+      "asked": "Wysłano do Charma",
+      "installing": "Instalowanie {{version}} · Charm sam uruchomi się ponownie",
+      "busyText": "Charm prowadzi rozmowę: spróbuj, gdy się skończy",
+      "failed": "Nie zaktualizowano: {{why}}",
+      "offlineHint": "Włącz Charma, aby go zaktualizować",
+      "remove": "Usuń",
+      "removeTitle": "Usunąć: {{name}}?",
+      "removeText": "Od razu przestaje rozmawiać z twoimi agentami. Aby znów go używać, sparuj go ponownie."
+    },
     "helpWorkspace": "Komputery pomagają, gdy komputer zespołu jest pełny lub niedostępny",
     "helpWorkspaceHint": "Każdy komputer pomaga tylko wtedy, gdy pozwoli na to jego właściciel. Wyłączone: żaden nie pomaga, niezależnie od wyboru właściciela.",
     "shareInternet": "Agenci korzystają z internetu tego komputera",
@@ -19849,7 +19965,20 @@
       "android": "Telefon z Androidem",
       "androidLine": "Przez dowolny podłączony komputer",
       "iphone": "iPhone",
-      "iphoneLine": "Przez Maca"
+      "iphoneLine": "Przez Maca",
+      "charms": "Gadżety głosowe",
+      "charm": "Agentes Charm",
+      "charmLine": "Gadżet głosowy: zainstaluj go w przeglądarce i zaakceptuj tutaj"
+    },
+    "charm": {
+      "title": "Połącz Charm",
+      "step1": "Podłącz Charm do tego komputera kablem USB-C do transmisji danych.",
+      "step2": "Otwórz stronę instalacji. Zapisze w Charm oprogramowanie, Wi-Fi, adres tego serwera i Twoje zaproszenie.",
+      "step2Type": "Na stronie instalacji Charm, w sekcji Połącz, użyj tego serwera i tego zaproszenia:",
+      "making": "Tworzenie zaproszenia",
+      "open": "Otwórz stronę instalacji",
+      "step3": "Charm prosi o połączenie i usłyszysz to tutaj, z dźwiękiem. Sprawdź, czy kod zgadza się z ekranem Charm, i zaakceptuj.",
+      "once": "Zaproszenie {{code}}, dla jednego Charm, do {{time}}."
     },
     "computer": {
       "title": "Podłącz inny komputer",
@@ -20291,6 +20420,26 @@
     },
     "titleCloud": "{{name}} nie odpowiada od {{ago}}",
     "cloudSub": "Zajmujemy się tym"
+  },
+  "gadgetConnect": {
+    "title": "Połączyć tego Charma?",
+    "lead": "Sprawdź, czy kod jest taki sam jak na ekranie Charma.",
+    "code": "Kod",
+    "talksTo": "Będzie rozmawiać w twoim imieniu z {{name}} i innymi agentami, z którymi rozmawiasz, z każdym w twoim DM.",
+    "model": "Model {{model}} · oprogramowanie {{firmware}}",
+    "warning": "Akceptuj tylko wtedy, gdy Charm jest teraz przy tobie.",
+    "org": "Przestrzeń robocza",
+    "confirm": "Akceptuj",
+    "deny": "To nie ja",
+    "loading": "Szukanie Charma…",
+    "expiredTitle": "Kod wygasł",
+    "expired": "Ten kod wygasł. Poproś Charma o nowy.",
+    "missing": "Brakuje kodu. Zeskanuj kod QR na Charmie.",
+    "doneTitle": "Charm połączony",
+    "done": "Gotowe. Charm może teraz rozmawiać z {{name}}.",
+    "deniedTitle": "Nie połączono",
+    "denied": "Charm nie został połączony. Jeśli nie był twój, nikt nie uzyskał dostępu.",
+    "home": "Przejdź do agentes"
   },
   "connect": {
     "title": "Podłączyć ten komputer?",
